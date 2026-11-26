@@ -1648,6 +1648,35 @@ img, .gallery-item, .lightbox-visual {
 }
 
 /* ==========================================================================
+   Bigger tap areas
+   Small links and buttons get an invisible ::before that reaches towards 44px
+   tall, so they are easier to hit with a thumb. Nothing looks different. Each
+   one grows by at most half the gap to its nearest neighbour, so two tap areas
+   never overlap; re-check the gaps if the spacing here changes.
+   ========================================================================== */
+.nav-toggle, .email-chip, .tel-link, .contact-link,
+.footer-links a, .footer-social-links a, .footer-contact a, .footer-locations a, .footer-banking a,
+.primary-nav-list a { position: relative; }
+.nav-toggle::before, .email-chip::before, .tel-link::before, .contact-link::before,
+.footer-links a::before, .footer-social-links a::before, .footer-contact a::before,
+.footer-locations a::before, .footer-banking a::before, .primary-nav-list a::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--tap-y, 0px)) calc(-1 * var(--tap-x, 0px));
+}
+.nav-toggle { --tap-y: 5px; --tap-x: 2px; }                 /* 40 x 34 -> 44 x 44 (stands alone) */
+/* The chips' values include their 2px border (::before is measured from inside it) */
+.email-chip { --tap-y: 7px; }                               /* 34 -> 44 (gap 14px) */
+.email-chip--dark { --tap-y: 9px; }                         /* 30 -> 44 (gap 38px) */
+.tel-link { --tap-y: 4px; }                                 /* 26 -> 34 (button just below) */
+.contact-link { --tap-y: 3px; }                             /* 38 -> 44 */
+.primary-nav-list a { --tap-y: 3px; }                       /* 38 -> 44 on computers */
+.footer-links a { --tap-y: 7px; }                           /* 20 -> 34 (gap 14px) */
+.footer-social-links a { --tap-y: 3px; }                    /* 25 -> 31 (gap 6px) */
+.footer-contact a { --tap-y: 4px; }                         /* phone 20 -> 28, WhatsApp 41 -> 49 (gap 8px) */
+.footer-locations a, .footer-banking a { --tap-y: 12px; }   /* 20 -> 44 (gap 37px) */
+
+/* ==========================================================================
    Motion
    Everything that moves by itself lives here, and only runs for visitors who
    haven't asked for reduced motion. Only transform and opacity are animated.
