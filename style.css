@@ -1156,6 +1156,63 @@ img, .gallery-item, .lightbox-visual {
 .album-modal .album { display: none; margin: 0; }
 .album-modal .album.is-active { display: block; }
 
+/* ---------- "Read more" on learning cards, and its pop-up ----------
+   A card with data-more gets a small "Read more" button (shown by script.js).
+   The button's ::after stretches over the whole card, so tapping anywhere on
+   the card opens the pop-up. The pop-up reuses the album pop-up's look. */
+.learn-media--contain { background: #fff; }               /* graphics with words: show all of it */
+.learn-media--contain img { object-fit: contain; }
+@media (min-width: 1100px) {
+    /* room above the words for the card number */
+    .learn-media--contain img { top: 2.2rem; height: calc(100% - 2.2rem); }
+}
+.learn-card[data-more] { cursor: pointer; }
+.learn-more {
+    display: inline-block;
+    margin-top: 0.45rem;
+    padding: 0;
+    color: var(--accent-ink);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+.learn-more[hidden] { display: none; }
+.learn-more::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.learn-card[data-more]:hover .learn-more { text-decoration: underline; text-underline-offset: 3px; }
+.learn-more:focus-visible { outline: none; }
+.learn-card:has(.learn-more:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+
+.more-panel { max-width: 560px; }
+.more-close {
+    position: absolute;
+    top: 16px;
+    right: 12px;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: var(--shadow-sm);
+}
+.more-body { overflow-y: auto; overscroll-behavior: contain; }
+.more-photo { display: block; width: 100%; height: auto; aspect-ratio: 1100 / 758; background: #fff; }
+.more-content { padding: var(--space-3) var(--space-3) 2rem; }
+.more-content h2 { font-size: clamp(1.4rem, 5vw, 1.75rem); margin-bottom: 0.6rem; }
+.more-content .location-tag { margin-bottom: var(--space-2); }
+.more-intro { font-weight: 700; color: var(--color-blue); font-size: 1.06rem; }
+.more-content h3 { font-size: 1.05rem; margin: var(--space-3) 0 0.5rem; }
+.more-steps { list-style: none; margin: 0 0 var(--space-2); padding: 0; display: grid; gap: 0.35rem; counter-reset: step; }
+.more-steps li { counter-increment: step; display: flex; gap: 0.7rem; align-items: baseline; }
+.more-steps li::before {
+    content: counter(step);
+    min-width: 1.1em;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    color: var(--accent-ink);
+}
+.more-contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.more-contact a { color: var(--accent-ink); font-weight: 700; display: inline-block; padding: 0.4rem 0; margin: -0.4rem 0; } /* bigger tap area, even rows */
+.more-contact a:hover { color: var(--color-blue); text-decoration: underline; text-underline-offset: 3px; }
+.more-contact .more-label { color: var(--color-text-muted); }
+.more-name, .more-email { font-weight: 700; color: var(--color-blue); }
+.more-email { overflow-wrap: anywhere; }
+
 /* ---------- Downloads ---------- */
 .downloads-group-title {
     display: flex;
@@ -1682,6 +1739,17 @@ img, .gallery-item, .lightbox-visual {
    haven't asked for reduced motion. Only transform and opacity are animated.
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
+    /* "Read more" pop-up: fades and grows in, and back out on close (script.js
+       waits for the closing animation, or 250ms, before hiding it) */
+    .more-modal .album-modal-panel { animation: more-in 0.2s ease-out; }
+    .more-modal .album-modal-backdrop { animation: more-fade-in 0.2s ease-out; }
+    .more-modal.is-closing .album-modal-panel { animation: more-out 0.2s ease-in forwards; }
+    .more-modal.is-closing .album-modal-backdrop { animation: more-fade-out 0.2s ease-in forwards; }
+    @keyframes more-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+    @keyframes more-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.96); } }
+    @keyframes more-fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes more-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
     /* Scroll reveal: script.js adds .reveal, then .is-visible once in view.
        fill-mode "backwards" hands the transform back afterwards, so hover lifts still work. */
     .reveal { opacity: 0; }
@@ -1962,6 +2030,9 @@ img, .gallery-item, .lightbox-visual {
     .album-modal-panel { max-height: none; height: 100%; border-radius: 0; }
     .album-modal-bar { padding: 0.6rem var(--space-2); }
     .album-modal-body { padding: var(--space-2); }
+    /* ...but the short "Read more" pop-up keeps a margin, so a tap outside it closes it */
+    .more-modal { padding: 0.75rem; }
+    .more-modal .more-panel { height: auto; max-height: calc(100vh - 1.5rem); max-height: calc(100dvh - 1.5rem); border-radius: var(--radius-lg); }
     .album-head-art { width: 64px; }
     /* The five album tabs sit on two rows (three, then two) so none hide off-screen */
     .album-tabs { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.35rem; }

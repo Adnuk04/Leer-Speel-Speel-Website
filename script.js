@@ -400,6 +400,187 @@
         });
     }
 
+    /* ---------- "Read more" pop-ups on learning cards ----------
+       THE ONE PLACE FOR THE POP-UP WORDING. Each entry is keyed by the card's
+       data-more attribute in index.html. To give another card (e.g. Karate) a
+       pop-up: add an entry here, then add data-more="<key>" and the hidden
+       .learn-more button to that card. Optional fields can simply be left out.
+       Use the provider's exact wording; don't add claims, prices or times. */
+    var MORE_INFO = {
+        coding: {
+            title: 'Coding Classes with AlgoBuddy',
+            label: 'For ages 6 to 10',
+            image: 'assets/images/offer-coding-algobuddy-1100.webp',
+            imageSrcset: 'assets/images/offer-coding-algobuddy.webp 600w, assets/images/offer-coding-algobuddy-1100.webp 1100w',
+            imageAlt: 'Coding Classes for ages 6 to 10 with AlgoBuddy, beside a child in a blue shirt.',
+            imageWidth: 1100,
+            imageHeight: 758,
+            intro: 'Discover the world of coding through play!',
+            text: 'Children use tablets to code AlgoBuddy, a friendly robot. They learn to make it move, light up, make sounds and respond to a sensor.',
+            stepsTitle: 'How it works',
+            steps: ['Build commands', 'Press play', 'Make it move, light up and make sounds', 'Respond to a sensor'],
+            runBy: { name: 'Phillip Kapia', org: 'Young Engineers Oshana' },
+            contact: {
+                name: 'Phillip Kapia',
+                whatsapp: '264814305788',       // country code first, no "+" or spaces
+                phone: '+264814305788',
+                phoneText: '+264 81 430 5788',
+                email: 'phillipkapia@youngengineersnamibia.com', // shown as text only, no link (Sean, 2026-11-26)
+                facebook: { url: 'https://www.facebook.com/youngengineersoshana', text: 'youngengineersoshana' }
+            }
+        }
+    };
+
+    var moreModal = document.getElementById('moreModal');
+    var moreBody = document.getElementById('moreBody');
+    var morePanel = moreModal ? moreModal.querySelector('.more-panel') : null;
+
+    if (moreModal && moreBody && morePanel) {
+        var moreTrigger = null;
+        var moreCloseTimer = null;
+        var moreReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        // Small helper: make an element with optional class and text
+        var make = function (tag, className, text) {
+            var el = document.createElement(tag);
+            if (className) el.className = className;
+            if (text) el.textContent = text;
+            return el;
+        };
+        var contactLine = function (label, link) {
+            var li = make('li');
+            li.appendChild(make('span', 'more-label', label + ': '));
+            li.appendChild(link);
+            return li;
+        };
+        var externalLink = function (href, text, srText) {
+            var a = make('a', null, text);
+            a.href = href;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.appendChild(make('span', 'sr-only', srText || ' (opens in a new tab)'));
+            return a;
+        };
+
+        var renderMore = function (info) {
+            moreBody.textContent = '';
+            if (info.image) {
+                var img = make('img', 'more-photo');
+                img.src = info.image;
+                if (info.imageSrcset) {
+                    img.srcset = info.imageSrcset;
+                    img.sizes = '(min-width: 600px) 560px, 100vw';
+                }
+                img.alt = info.imageAlt || '';
+                if (info.imageWidth) { img.width = info.imageWidth; img.height = info.imageHeight; }
+                img.decoding = 'async';
+                img.setAttribute('draggable', 'false');
+                moreBody.appendChild(img);
+            }
+            var content = make('div', 'more-content');
+            var title = make('h2', null, info.title);
+            title.id = 'moreTitle';
+            title.tabIndex = -1;
+            content.appendChild(title);
+            if (info.label) content.appendChild(make('p', 'location-tag', info.label));
+            if (info.intro) content.appendChild(make('p', 'more-intro', info.intro));
+            if (info.text) content.appendChild(make('p', null, info.text));
+            if (info.steps && info.steps.length) {
+                content.appendChild(make('h3', null, info.stepsTitle || 'How it works'));
+                var ol = make('ol', 'more-steps');
+                info.steps.forEach(function (step) { ol.appendChild(make('li', null, step)); });
+                content.appendChild(ol);
+            }
+            if (info.runBy) {
+                var runBy = make('p', null, 'Classes run by ');
+                runBy.appendChild(make('strong', null, info.runBy.name));
+                runBy.appendChild(document.createTextNode(info.runBy.org ? ', ' + info.runBy.org : ''));
+                content.appendChild(runBy);
+            }
+            var c = info.contact;
+            if (c) {
+                content.appendChild(make('h3', null, 'Contact'));
+                var list = make('ul', 'more-contact');
+                if (c.name) list.appendChild(make('li', 'more-name', c.name));
+                if (c.whatsapp) list.appendChild(contactLine('WhatsApp', externalLink('https://wa.me/' + c.whatsapp, c.phoneText)));
+                if (c.phone) {
+                    var tel = make('a', null, c.phoneText);
+                    tel.href = 'tel:' + c.phone;
+                    list.appendChild(contactLine('Phone', tel));
+                }
+                if (c.email) list.appendChild(contactLine('Email', make('span', 'more-email', c.email)));
+                if (c.facebook) list.appendChild(contactLine('Facebook', externalLink(c.facebook.url, c.facebook.text)));
+                content.appendChild(list);
+            }
+            moreBody.appendChild(content);
+        };
+
+        var openMore = function (card, trigger) {
+            var info = MORE_INFO[card.getAttribute('data-more')];
+            if (!info) return;
+            window.clearTimeout(moreCloseTimer);
+            moreModal.classList.remove('is-closing');
+            // The pop-up takes the card's own accent colour
+            var accent = (card.className.match(/accent-[a-z]+/) || [''])[0];
+            morePanel.className = 'album-modal-panel more-panel ' + accent;
+            renderMore(info);
+            moreTrigger = trigger;
+            moreModal.hidden = false;
+            document.body.style.overflow = 'hidden';
+            moreBody.scrollTop = 0;
+            document.getElementById('moreTitle').focus({ preventScroll: true });
+        };
+
+        var closeMore = function () {
+            if (moreModal.hidden || moreModal.classList.contains('is-closing')) return;
+            var finish = function () {
+                window.clearTimeout(moreCloseTimer);
+                moreModal.removeEventListener('animationend', onEnd);
+                moreModal.classList.remove('is-closing');
+                moreModal.hidden = true;
+                document.body.style.overflow = '';
+                if (moreTrigger) moreTrigger.focus({ preventScroll: true });
+            };
+            var onEnd = function (event) { if (event.target === morePanel) finish(); };
+            if (moreReduceMotion.matches) { finish(); return; }
+            moreModal.classList.add('is-closing');
+            moreModal.addEventListener('animationend', onEnd);
+            moreCloseTimer = window.setTimeout(finish, 250); // in case the animation never runs
+        };
+
+        document.querySelectorAll('.learn-card[data-more]').forEach(function (card) {
+            var button = card.querySelector('.learn-more');
+            if (!button || !MORE_INFO[card.getAttribute('data-more')]) return;
+            button.hidden = false; // without JavaScript the button stays hidden
+            button.addEventListener('click', function () { openMore(card, button); });
+        });
+
+        moreModal.querySelectorAll('[data-more-close]').forEach(function (el) {
+            el.addEventListener('click', closeMore);
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (moreModal.hidden) return;
+            if (event.key === 'Escape') {
+                closeMore();
+            } else if (event.key === 'Tab') {
+                var focusable = Array.prototype.slice.call(morePanel.querySelectorAll('a[href], button')).filter(function (el) {
+                    return el.getClientRects().length > 0;
+                });
+                if (!focusable.length) return;
+                var first = focusable[0];
+                var last = focusable[focusable.length - 1];
+                if (event.shiftKey && (document.activeElement === first || !morePanel.contains(document.activeElement) || document.activeElement.id === 'moreTitle')) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+    }
+
     /* ---------- Photo protection ----------
        Stops casual saving: no right-click menu on pictures (text, links and
        forms keep theirs) and no dragging pictures out of the page. The CSS

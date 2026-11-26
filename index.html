@@ -451,14 +451,18 @@
                             <p>Introducing letters, sounds, vocabulary and early reading skills, while teaching children to recognise and form letters correctly through fun, interactive activities.</p>
                         </div>
                     </li>
-                    <li class="learn-card accent-blue">
-                        <span class="learn-media">
-                            <img src="assets/images/offer-coding.webp" alt="Children playing with a smiling yellow coding robot and colourful command blocks on a road-map mat." width="600" height="450" loading="lazy" decoding="async">
+                    <!-- data-more="coding": the whole card opens the "Read more" pop-up. Its wording lives
+                         in MORE_INFO in script.js; to give another card one, add its entry there and copy
+                         this card's data-more attribute and .learn-more button. -->
+                    <li class="learn-card accent-blue" data-more="coding">
+                        <span class="learn-media learn-media--contain">
+                            <img src="assets/images/offer-coding-algobuddy.webp" srcset="assets/images/offer-coding-algobuddy-300.webp 300w, assets/images/offer-coding-algobuddy.webp 600w" sizes="(min-width: 1100px) 220px, 136px" alt="Coding Classes for ages 6 to 10 with AlgoBuddy, beside a child in a blue shirt." width="600" height="413" loading="lazy" decoding="async">
                         </span>
                         <span class="learn-num" aria-hidden="true">5</span>
                         <div class="learn-text">
                             <h3>Coding Classes</h3>
                             <p>Encouraging logical thinking, sequencing, creativity and problem-solving through fun, age-appropriate coding activities.</p>
+                            <button type="button" class="learn-more" aria-haspopup="dialog" hidden>Read more<span class="sr-only"> about Coding Classes</span></button>
                         </div>
                     </li>
                     <li class="learn-card accent-indigo">
@@ -1571,6 +1575,17 @@
                 </button>
             </div>
             <div class="album-modal-body" id="albumModalBody"></div>
+        </div>
+    </div>
+
+    <!-- "READ MORE" POP-UP for learning cards (filled by script.js from MORE_INFO) -->
+    <div class="more-modal album-modal" id="moreModal" hidden>
+        <div class="album-modal-backdrop" data-more-close></div>
+        <div class="album-modal-panel more-panel" role="dialog" aria-modal="true" aria-labelledby="moreTitle">
+            <button type="button" class="album-modal-close more-close" data-more-close aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="more-body" id="moreBody"></div>
         </div>
     </div>
 
