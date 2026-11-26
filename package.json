@@ -6,6 +6,8 @@
   "scripts": {
     "start": "npx serve .",
     "dev": "npx live-server --port=3000",
+    "images": "node make-images.js",
+    "build": "node build-upload.js",
     "lint": "npx eslint script.js"
   },
   "keywords": [
@@ -24,6 +26,7 @@
   "devDependencies": {
     "eslint": "^9.9.0",
     "live-server": "^1.2.2",
-    "serve": "^14.2.3"
+    "serve": "^14.2.3",
+    "sharp": "^0.35.5"
   }
 }

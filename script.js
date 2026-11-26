@@ -300,20 +300,106 @@
     var currentIndex = 0;
     var lastFocusedTrigger = null;
 
+    // Each photo has a 720px and a large copy, in AVIF (smaller) and WebP (see make-images.js).
+    // A one-pixel AVIF tells us whether this browser shows AVIF; until it answers, WebP.
+    var photoFormat = 'webp';
+    var avifProbe = new Image();
+    avifProbe.onload = function () { if (avifProbe.width > 0) photoFormat = 'avif'; };
+    avifProbe.src = 'data:image/avif;base64,AAAAHGZ0eXBhdmlmAAAAAG1pZjFhdmlmbWlhZgAAANZtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAACJpbG9jAAAAAERAAAEAAQAAAAAA+gABAAAAAAAAAB0AAAAjaWluZgAAAAAAAQAAABVpbmZlAgAAAAABAABhdjAxAAAAAA5waXRtAAAAAAABAAAAVmlwcnAAAAA4aXBjbwAAAAxhdjFDgSACAAAAABRpc3BlAAAAAAAAAAEAAAABAAAAEHBpeGkAAAAAAwgICAAAABZpcG1hAAAAAAAAAAEAAQOBAgMAAAAlbWRhdBIACgc4AAaQENBpMhAcQmLk4AAWIgCQNZlG2Xsw';
+    // Phones get the 720px copy (often already loaded for the tile), bigger screens the large one
+    var LIGHTBOX_SIZES = '(max-width: 620px) 92vw, 1000px';
+
+    function lightboxSources(item) {
+        var file = item.getAttribute('data-file') || '';
+        var match = file.match(/^(.*)-large\.webp$/);
+        if (!match) return { src: file, srcset: '' };
+        var base = match[1];
+        var tile = item.querySelector('img');
+        var w = tile ? parseInt(tile.getAttribute('width'), 10) : 0;
+        var h = tile ? parseInt(tile.getAttribute('height'), 10) : 0;
+        var largeWidth = w && h && h > w ? Math.round(1000 * w / h) : 1000; // the large copy fits in 1000 x 1000
+        return {
+            src: base + '-large.' + photoFormat,
+            srcset: w ? base + '.' + photoFormat + ' ' + w + 'w, ' + base + '-large.' + photoFormat + ' ' + largeWidth + 'w' : ''
+        };
+    }
+
+    // Give the photo its final on-screen size up front (the large copy, fitted into the panel
+    // and 70% of the screen height, as style.css would), so the quick placeholder and the
+    // sharp copy take exactly the same space and nothing jumps
+    function sizeLightboxImage(item) {
+        var tile = item.querySelector('img');
+        var w = tile ? parseInt(tile.getAttribute('width'), 10) : 0;
+        var h = tile ? parseInt(tile.getAttribute('height'), 10) : 0;
+        if (!w || !h || !lightboxVisual) {
+            lightboxImage.style.width = '';
+            lightboxImage.style.height = '';
+            return;
+        }
+        var ratio = w / h;
+        var largeWidth = h > w ? 1000 * ratio : 1000;
+        var width = Math.min(largeWidth, lightboxVisual.clientWidth, window.innerHeight * 0.7 * ratio);
+        lightboxImage.style.width = Math.round(width) + 'px';
+        lightboxImage.style.height = Math.round(width / ratio) + 'px';
+    }
+    window.addEventListener('resize', function () {
+        if (lightbox && !lightbox.hidden && activeItems[currentIndex]) sizeLightboxImage(activeItems[currentIndex]);
+    });
+
+    // Fetch the photos either side, so prev/next and swipes show them straight away
+    function preloadAround(index) {
+        if (activeItems.length < 2) return;
+        [index - 1, index + 1].forEach(function (i) {
+            var sources = lightboxSources(activeItems[(i + activeItems.length) % activeItems.length]);
+            var img = new Image();
+            img.sizes = LIGHTBOX_SIZES;
+            if (sources.srcset) img.srcset = sources.srcset;
+            img.src = sources.src;
+        });
+    }
+
     function showItem(index) {
         if (!activeItems.length) return;
         currentIndex = (index + activeItems.length) % activeItems.length;
         var item = activeItems[currentIndex];
         var caption = item.getAttribute('data-caption') || 'Photo';
-        var file = item.getAttribute('data-file');
         if (lightboxCaption) lightboxCaption.textContent = caption;
         if (lightboxCounter) {
             lightboxCounter.textContent = activeItems.length > 1 ? (currentIndex + 1) + ' / ' + activeItems.length : '';
         }
-        if (lightboxImage && file) {
-            lightboxImage.src = file;
-            lightboxImage.alt = item.querySelector('img') ? item.querySelector('img').alt : caption;
+        if (lightboxImage && item.getAttribute('data-file')) {
+            if (!lightbox.hidden) sizeLightboxImage(item); // openLightbox sizes it once shown
+            var sources = lightboxSources(item);
+            var tile = item.querySelector('img');
+            var shown = function () { lightboxImage.classList.remove('is-loading'); };
+            var showFull = function () {
+                lightboxImage.onload = shown;
+                lightboxImage.onerror = shown;
+                lightboxImage.sizes = LIGHTBOX_SIZES;
+                lightboxImage.srcset = sources.srcset;
+                lightboxImage.src = sources.src;
+                if (lightboxImage.complete && lightboxImage.naturalWidth) shown();
+            };
+            lightboxImage.alt = tile ? tile.alt : caption;
+            if (tile && tile.complete && tile.naturalWidth && tile.currentSrc) {
+                // Show the tile's picture (already downloaded) at once, then swap in the sharper
+                // copy as soon as it has arrived, so opening a photo never waits on the network
+                lightboxImage.classList.remove('is-loading');
+                lightboxImage.removeAttribute('srcset');
+                lightboxImage.onload = null;
+                lightboxImage.src = tile.currentSrc;
+                var full = new Image();
+                full.sizes = LIGHTBOX_SIZES;
+                full.onload = function () { if (activeItems[currentIndex] === item) showFull(); };
+                if (sources.srcset) full.srcset = sources.srcset;
+                full.src = sources.src;
+            } else {
+                // No tile picture yet: fade the photo in once it has loaded (style.css)
+                lightboxImage.classList.add('is-loading');
+                showFull();
+            }
         }
+        preloadAround(currentIndex);
     }
 
     function openLightbox(trigger) {
@@ -328,6 +414,7 @@
 
         showItem(activeItems.indexOf(trigger));
         lightbox.hidden = false;
+        sizeLightboxImage(trigger);
         document.body.style.overflow = 'hidden';
         var firstFocus = isSingle ? lightbox.querySelector('.lightbox-close') : lightboxPrev;
         if (firstFocus) firstFocus.focus();
@@ -356,24 +443,43 @@
         if (lightboxPrev) lightboxPrev.addEventListener('click', function () { showItem(currentIndex - 1); lightboxPrev.focus(); });
         if (lightboxNext) lightboxNext.addEventListener('click', function () { showItem(currentIndex + 1); lightboxNext.focus(); });
 
-        // Swipe left/right on touch screens
-        if (lightboxVisual) {
+        // Swipe left/right on touch screens: the photo follows the finger, then the
+        // next one fades in (or it slides back if the swipe was too short)
+        if (lightboxVisual && lightboxImage) {
             var touchStartX = null;
             var touchStartY = null;
+            var dragging = false;
+            var resetDrag = function () {
+                dragging = false;
+                lightboxImage.classList.remove('is-dragging');
+                lightboxImage.style.transform = '';
+            };
             lightboxVisual.addEventListener('touchstart', function (event) {
                 if (event.touches.length !== 1) return;
                 touchStartX = event.touches[0].clientX;
                 touchStartY = event.touches[0].clientY;
+            }, { passive: true });
+            lightboxVisual.addEventListener('touchmove', function (event) {
+                if (touchStartX === null || activeItems.length < 2 || event.touches.length !== 1) return;
+                var dx = event.touches[0].clientX - touchStartX;
+                var dy = event.touches[0].clientY - touchStartY;
+                if (!dragging && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+                    dragging = true;
+                    lightboxImage.classList.add('is-dragging');
+                }
+                if (dragging) lightboxImage.style.transform = 'translateX(' + dx + 'px)';
             }, { passive: true });
             lightboxVisual.addEventListener('touchend', function (event) {
                 if (touchStartX === null) return;
                 var dx = event.changedTouches[0].clientX - touchStartX;
                 var dy = event.changedTouches[0].clientY - touchStartY;
                 touchStartX = null;
+                resetDrag();
                 if (activeItems.length > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
                     showItem(currentIndex + (dx < 0 ? 1 : -1));
                 }
             });
+            lightboxVisual.addEventListener('touchcancel', function () { touchStartX = null; resetDrag(); });
         }
 
         document.addEventListener('keydown', function (event) {
@@ -658,6 +764,18 @@
             }, { threshold: 0.6 });
             counters.forEach(function (el) { countObserver.observe(el); });
         }
+
+        // Photos fade in softly once loaded (on their pale placeholder) instead of
+        // popping in line by line. Only lazy-loaded pictures, so the hero is never held back.
+        root.classList.add('img-fade');
+        document.querySelectorAll('img[loading="lazy"]:not(.doodle)').forEach(function (img) {
+            var loaded = function () { img.classList.add('is-loaded'); };
+            if (img.complete) loaded(); // already loaded (or broken): show it now
+            else {
+                img.addEventListener('load', loaded);
+                img.addEventListener('error', loaded);
+            }
+        });
 
         // Doodles: only animate the ones in sections that are on screen
         var doodleLayers = document.querySelectorAll('.doodle-layer');

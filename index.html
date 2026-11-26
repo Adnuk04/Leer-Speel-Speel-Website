@@ -39,6 +39,9 @@
     <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
 
+    <!-- The hero photo, fetched straight away (browsers without AVIF ignore this and use the <img>) -->
+    <link rel="preload" as="image" type="image/avif" imagesrcset="assets/images/gallery/fun-days-01-480.avif 480w, assets/images/gallery/fun-days-01.avif 720w, assets/images/gallery/fun-days-01-large.avif 1000w" imagesizes="(max-width: 900px) min(92vw, 480px), 520px" fetchpriority="high">
+
     <link rel="stylesheet" href="style.css">
 
     <!-- Structured data for Google: the school, plus one Preschool/ChildCare entry per campus.
@@ -189,13 +192,13 @@
                  only on wide screens. See "Crayon doodles" in style.css. -->
             <div class="doodle-layer" aria-hidden="true">
                 <img class="doodle doodle--spin doodle--desk" src="assets/doodles/doodle-sun.webp" alt="" width="494" height="512" loading="lazy" decoding="async" style="--r:-60px;--t:-72px;--s:250px;--dur:70s">
-                <img class="doodle doodle--drift" src="assets/doodles/doodle-cloud.webp" alt="" width="240" height="171" decoding="async" style="--l:36%;--t:14px;--s:118px;--dur:19s">
-                <img class="doodle doodle--drift" src="assets/doodles/doodle-cloud.webp" alt="" width="240" height="171" decoding="async" style="--l:6%;--t:20px;--s:82px;--rot:-4deg;--dur:26s">
+                <img class="doodle doodle--drift" fetchpriority="low" src="assets/doodles/doodle-cloud.webp" alt="" width="240" height="171" decoding="async" style="--l:36%;--t:14px;--s:118px;--dur:19s">
+                <img class="doodle doodle--drift" fetchpriority="low" src="assets/doodles/doodle-cloud.webp" alt="" width="240" height="171" decoding="async" style="--l:6%;--t:20px;--s:82px;--rot:-4deg;--dur:26s">
                 <img class="doodle doodle--drift doodle--desk" src="assets/doodles/cloud.svg" alt="" width="120" height="80" loading="lazy" decoding="async" style="--r:23%;--t:26px;--s:64px;--dur:23s">
-                <img class="doodle doodle--wiggle" src="assets/doodles/doodle-star.webp" alt="" width="88" height="78" decoding="async" style="--l:47%;--b:12px;--s:42px;--rot:10deg;--dur:5s">
+                <img class="doodle doodle--wiggle" fetchpriority="low" src="assets/doodles/doodle-star.webp" alt="" width="88" height="78" decoding="async" style="--l:47%;--b:12px;--s:42px;--rot:10deg;--dur:5s">
                 <img class="doodle doodle--bob doodle--desk" src="assets/doodles/doodle-star.webp" alt="" width="88" height="78" loading="lazy" decoding="async" style="--l:20%;--b:16px;--s:28px;--rot:-14deg;--dur:6.5s">
                 <img class="doodle doodle--wiggle doodle--desk" src="assets/doodles/doodle-flower.webp" alt="" width="136" height="178" loading="lazy" decoding="async" style="--l:1%;--b:-8px;--s:66px;--rot:-6deg;--dur:7s">
-                <img class="doodle doodle--float" src="assets/doodles/doodle-butterfly.webp" alt="" width="160" height="107" decoding="async" style="--r:5%;--b:10px;--s:70px;--rot:12deg;--dur:8s">
+                <img class="doodle doodle--float" fetchpriority="low" src="assets/doodles/doodle-butterfly.webp" alt="" width="160" height="107" decoding="async" style="--r:5%;--b:10px;--s:70px;--rot:12deg;--dur:8s">
                 <img class="doodle doodle--bob doodle--wide" src="assets/doodles/doodle-kite.webp" alt="" width="160" height="259" loading="lazy" decoding="async" style="--l:1.5%;--t:38%;--s:74px;--rot:-12deg;--dur:9s">
             </div>
             <div class="container hero-inner">
@@ -217,7 +220,7 @@
                 <!-- Hero photo (Fun Days, FD1). To swap it, keep the width/height attributes in
                      step with the new file. -->
                 <figure class="hero-visual">
-                    <img src="assets/images/gallery/fun-days-01-large.webp" srcset="assets/images/gallery/fun-days-01-680.webp 680w, assets/images/gallery/fun-days-01.webp 800w, assets/images/gallery/fun-days-01-large.webp 1000w" sizes="(max-width: 900px) min(92vw, 480px), 520px" alt="Children on the school lawn holding up big paper-plate flowers they made." width="1000" height="604" fetchpriority="high" decoding="async">
+                    <picture><source type="image/avif" srcset="assets/images/gallery/fun-days-01-480.avif 480w, assets/images/gallery/fun-days-01.avif 720w, assets/images/gallery/fun-days-01-large.avif 1000w" sizes="(max-width: 900px) min(92vw, 480px), 520px"><img src="assets/images/gallery/fun-days-01.webp" srcset="assets/images/gallery/fun-days-01-480.webp 480w, assets/images/gallery/fun-days-01.webp 720w, assets/images/gallery/fun-days-01-large.webp 1000w" sizes="(max-width: 900px) min(92vw, 480px), 520px" alt="Children on the school lawn holding up big paper-plate flowers they made." width="720" height="435" fetchpriority="high" decoding="async"></picture>
                 </figure>
             </div>
         </section>
@@ -274,7 +277,7 @@
                     <!-- .art-crop trims a photo to the frame: --ratio sets the shape (default 4 / 3)
                          and --pos the part of the photo to keep in view. -->
                     <figure class="art-frame art-frame--left">
-                        <img class="art-crop" style="--pos:50% 45%" src="assets/images/gallery/educational-activities-10.webp" srcset="assets/images/gallery/educational-activities-10.webp 640w, assets/images/gallery/educational-activities-10-large.webp 750w" sizes="(max-width: 900px) min(92vw, 520px), 480px" alt="A smiling child in an orange Leer Speel-Speel shirt linking colourful plastic chains at a classroom table." width="640" height="853" loading="lazy" decoding="async">
+                        <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-10-480.avif 480w, assets/images/gallery/educational-activities-10.avif 720w, assets/images/gallery/educational-activities-10-large.avif 750w" sizes="(max-width: 900px) min(92vw, 520px), 480px"><img class="art-crop" style="--pos:50% 45%" src="assets/images/gallery/educational-activities-10.webp" srcset="assets/images/gallery/educational-activities-10-480.webp 480w, assets/images/gallery/educational-activities-10.webp 720w, assets/images/gallery/educational-activities-10-large.webp 750w" sizes="(max-width: 900px) min(92vw, 520px), 480px" alt="A smiling child in an orange Leer Speel-Speel shirt linking colourful plastic chains at a classroom table." width="720" height="960" loading="lazy" decoding="async"></picture>
                     </figure>
                 </div>
                 <div class="section-copy">
@@ -340,7 +343,7 @@
                 </div>
 
                 <figure class="art-frame art-frame--banner">
-                    <img class="art-crop" style="--ratio:16 / 9;--pos:50% 30%" src="assets/images/gallery/educational-activities-02.webp" alt="Children hopping through a row of colourful hoops on the school lawn." width="800" height="600" loading="lazy" decoding="async">
+                    <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-02-480.avif 480w, assets/images/gallery/educational-activities-02.avif 720w, assets/images/gallery/educational-activities-02-large.avif 1000w" sizes="(max-width: 900px) 92vw, 640px"><img class="art-crop" style="--ratio:16 / 9;--pos:50% 30%" src="assets/images/gallery/educational-activities-02.webp" srcset="assets/images/gallery/educational-activities-02-480.webp 480w, assets/images/gallery/educational-activities-02.webp 720w, assets/images/gallery/educational-activities-02-large.webp 1000w" sizes="(max-width: 900px) 92vw, 640px" alt="Children hopping through a row of colourful hoops on the school lawn." width="720" height="540" loading="lazy" decoding="async"></picture>
                 </figure>
 
                 <ul class="offer-grid">
@@ -413,7 +416,7 @@
                 <ol class="learn-grid" role="list">
                     <li class="learn-card accent-red">
                         <span class="learn-media">
-                            <img style="--pos:50% 35%" src="assets/images/gallery/educational-activities-09.webp" alt="A child proudly holding up a wooden stacking-ring toy in the classroom." width="800" height="600" loading="lazy" decoding="async">
+                            <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-09-480.avif 480w, assets/images/gallery/educational-activities-09.avif 720w, assets/images/gallery/educational-activities-09-large.avif 1000w" sizes="(min-width: 1100px) 210px, 360px"><img style="--pos:50% 35%" src="assets/images/gallery/educational-activities-09.webp" srcset="assets/images/gallery/educational-activities-09-480.webp 480w, assets/images/gallery/educational-activities-09.webp 720w, assets/images/gallery/educational-activities-09-large.webp 1000w" sizes="(min-width: 1100px) 210px, 360px" alt="A child proudly holding up a wooden stacking-ring toy in the classroom." width="720" height="540" loading="lazy" decoding="async"></picture>
                         </span>
                         <span class="learn-num" aria-hidden="true">1</span>
                         <div class="learn-text">
@@ -423,7 +426,7 @@
                     </li>
                     <li class="learn-card accent-orange">
                         <span class="learn-media">
-                            <img style="--pos:50% 30%" src="assets/images/gallery/educational-activities-11.webp" alt="Two children building with wooden shape blocks and gears at a classroom table." width="640" height="853" loading="lazy" decoding="async">
+                            <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-11-480.avif 480w, assets/images/gallery/educational-activities-11.avif 720w, assets/images/gallery/educational-activities-11-large.avif 750w" sizes="(min-width: 1100px) 210px, 360px"><img style="--pos:50% 30%" src="assets/images/gallery/educational-activities-11.webp" srcset="assets/images/gallery/educational-activities-11-480.webp 480w, assets/images/gallery/educational-activities-11.webp 720w, assets/images/gallery/educational-activities-11-large.webp 750w" sizes="(min-width: 1100px) 210px, 360px" alt="Two children building with wooden shape blocks and gears at a classroom table." width="720" height="960" loading="lazy" decoding="async"></picture>
                         </span>
                         <span class="learn-num" aria-hidden="true">2</span>
                         <div class="learn-text">
@@ -433,7 +436,7 @@
                     </li>
                     <li class="learn-card accent-yellow">
                         <span class="learn-media">
-                            <img style="--pos:50% 62%" src="assets/images/gallery/educational-activities-12.webp" alt="A child shaping playdough numbers on a number mat." width="640" height="853" loading="lazy" decoding="async">
+                            <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-12-480.avif 480w, assets/images/gallery/educational-activities-12.avif 720w, assets/images/gallery/educational-activities-12-large.avif 750w" sizes="(min-width: 1100px) 210px, 360px"><img style="--pos:50% 62%" src="assets/images/gallery/educational-activities-12.webp" srcset="assets/images/gallery/educational-activities-12-480.webp 480w, assets/images/gallery/educational-activities-12.webp 720w, assets/images/gallery/educational-activities-12-large.webp 750w" sizes="(min-width: 1100px) 210px, 360px" alt="A child shaping playdough numbers on a number mat." width="720" height="960" loading="lazy" decoding="async"></picture>
                         </span>
                         <span class="learn-num" aria-hidden="true">3</span>
                         <div class="learn-text">
@@ -467,7 +470,7 @@
                     </li>
                     <li class="learn-card accent-indigo">
                         <span class="learn-media">
-                            <img style="--pos:50% 30%" src="assets/images/gallery/petting-zoo-13.webp" alt="Children holding feed tubs beside the chickens in the petting zoo." width="800" height="600" loading="lazy" decoding="async">
+                            <picture><source type="image/avif" srcset="assets/images/gallery/petting-zoo-13-480.avif 480w, assets/images/gallery/petting-zoo-13.avif 720w, assets/images/gallery/petting-zoo-13-large.avif 1000w" sizes="(min-width: 1100px) 210px, 360px"><img style="--pos:50% 30%" src="assets/images/gallery/petting-zoo-13.webp" srcset="assets/images/gallery/petting-zoo-13-480.webp 480w, assets/images/gallery/petting-zoo-13.webp 720w, assets/images/gallery/petting-zoo-13-large.webp 1000w" sizes="(min-width: 1100px) 210px, 360px" alt="Children holding feed tubs beside the chickens in the petting zoo." width="720" height="540" loading="lazy" decoding="async"></picture>
                         </span>
                         <span class="learn-num" aria-hidden="true">6</span>
                         <div class="learn-text">
@@ -477,7 +480,7 @@
                     </li>
                     <li class="learn-card accent-violet">
                         <span class="learn-media">
-                            <img style="--pos:50% 45%" src="assets/images/gallery/fun-days-08.webp" alt="Three children in hair nets icing and decorating cupcakes." width="800" height="600" loading="lazy" decoding="async">
+                            <picture><source type="image/avif" srcset="assets/images/gallery/fun-days-08-480.avif 480w, assets/images/gallery/fun-days-08.avif 720w, assets/images/gallery/fun-days-08-large.avif 1000w" sizes="(min-width: 1100px) 210px, 360px"><img style="--pos:50% 45%" src="assets/images/gallery/fun-days-08.webp" srcset="assets/images/gallery/fun-days-08-480.webp 480w, assets/images/gallery/fun-days-08.webp 720w, assets/images/gallery/fun-days-08-large.webp 1000w" sizes="(min-width: 1100px) 210px, 360px" alt="Three children in hair nets icing and decorating cupcakes." width="720" height="540" loading="lazy" decoding="async"></picture>
                         </span>
                         <span class="learn-num" aria-hidden="true">7</span>
                         <div class="learn-text">
@@ -497,7 +500,7 @@
                     </li>
                     <li class="learn-card accent-red">
                         <span class="learn-media">
-                            <img style="--pos:50% 78%" src="assets/images/gallery/fun-days-04.webp" alt="Trays of cupcakes with sprinkles and icing flowers on a party table." width="640" height="853" loading="lazy" decoding="async">
+                            <picture><source type="image/avif" srcset="assets/images/gallery/fun-days-04-480.avif 480w, assets/images/gallery/fun-days-04.avif 720w, assets/images/gallery/fun-days-04-large.avif 750w" sizes="(min-width: 1100px) 210px, 360px"><img style="--pos:50% 78%" src="assets/images/gallery/fun-days-04.webp" srcset="assets/images/gallery/fun-days-04-480.webp 480w, assets/images/gallery/fun-days-04.webp 720w, assets/images/gallery/fun-days-04-large.webp 750w" sizes="(min-width: 1100px) 210px, 360px" alt="Trays of cupcakes with sprinkles and icing flowers on a party table." width="720" height="960" loading="lazy" decoding="async"></picture>
                         </span>
                         <span class="learn-num" aria-hidden="true">9</span>
                         <div class="learn-text">
@@ -555,37 +558,37 @@
                     <ul class="gallery-preview" data-gallery-group="preview" aria-label="Picture highlights">
                         <li class="accent-red">
                             <button type="button" class="gallery-item" data-caption="Our Ongwediva Campus" data-file="assets/images/gallery/ongwediva-campus-03-large.webp">
-                                <img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-03.webp" alt="The orange classroom building at our Ongwediva campus, with painted tyres and toy cars in the front play area." width="800" height="600" loading="lazy" decoding="async">
+                                <picture><source type="image/avif" srcset="assets/images/gallery/ongwediva-campus-03-480.avif 480w, assets/images/gallery/ongwediva-campus-03.avif 720w, assets/images/gallery/ongwediva-campus-03-large.avif 1000w" sizes="(max-width: 620px) 82vw, (max-width: 900px) 40vw, 520px"><img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-03.webp" srcset="assets/images/gallery/ongwediva-campus-03-480.webp 480w, assets/images/gallery/ongwediva-campus-03.webp 720w, assets/images/gallery/ongwediva-campus-03-large.webp 1000w" sizes="(max-width: 620px) 82vw, (max-width: 900px) 40vw, 520px" alt="The orange classroom building at our Ongwediva campus, with painted tyres and toy cars in the front play area." width="720" height="540" loading="lazy" decoding="async"></picture>
                                 <span class="gallery-label"><span class="gallery-chip">Ongwediva Campus</span> Our Classrooms</span>
                             </button>
                         </li>
                         <li class="accent-orange">
                             <button type="button" class="gallery-item" data-caption="Our Okatana Campus" data-file="assets/images/gallery/okatana-campus-13-large.webp">
-                                <img class="gallery-photo" src="assets/images/gallery/okatana-campus-13.webp" alt="A wooden climbing fort and brightly painted tyres under shady trees at our Okatana campus." width="800" height="600" loading="lazy" decoding="async">
+                                <picture><source type="image/avif" srcset="assets/images/gallery/okatana-campus-13-480.avif 480w, assets/images/gallery/okatana-campus-13.avif 720w, assets/images/gallery/okatana-campus-13-large.avif 1000w" sizes="(max-width: 620px) 82vw, (max-width: 900px) 40vw, 520px"><img class="gallery-photo" src="assets/images/gallery/okatana-campus-13.webp" srcset="assets/images/gallery/okatana-campus-13-480.webp 480w, assets/images/gallery/okatana-campus-13.webp 720w, assets/images/gallery/okatana-campus-13-large.webp 1000w" sizes="(max-width: 620px) 82vw, (max-width: 900px) 40vw, 520px" alt="A wooden climbing fort and brightly painted tyres under shady trees at our Okatana campus." width="720" height="540" loading="lazy" decoding="async"></picture>
                                 <span class="gallery-label"><span class="gallery-chip">Okatana Campus</span> Climbing Fort</span>
                             </button>
                         </li>
                         <li class="accent-yellow">
                             <button type="button" class="gallery-item" data-caption="Fruit Photo Frame" data-file="assets/images/gallery/educational-activities-13-large.webp">
-                                <img class="gallery-photo" style="--pos:50% 40%" src="assets/images/gallery/educational-activities-13.webp" alt="A smiling girl posing inside a big &ldquo;Yummy Fruit&rdquo; photo frame decorated with cartoon fruit." width="640" height="855" loading="lazy" decoding="async">
+                                <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-13-480.avif 480w, assets/images/gallery/educational-activities-13.avif 720w, assets/images/gallery/educational-activities-13-large.avif 748w" sizes="(max-width: 620px) 82vw, (max-width: 900px) 40vw, 520px"><img class="gallery-photo" style="--pos:50% 40%" src="assets/images/gallery/educational-activities-13.webp" srcset="assets/images/gallery/educational-activities-13-480.webp 480w, assets/images/gallery/educational-activities-13.webp 720w, assets/images/gallery/educational-activities-13-large.webp 748w" sizes="(max-width: 620px) 82vw, (max-width: 900px) 40vw, 520px" alt="A smiling girl posing inside a big &ldquo;Yummy Fruit&rdquo; photo frame decorated with cartoon fruit." width="720" height="962" loading="lazy" decoding="async"></picture>
                                 <span class="gallery-label"><span class="gallery-chip">Educational Activities</span> Fruit Photo Frame</span>
                             </button>
                         </li>
                         <li class="accent-green">
                             <button type="button" class="gallery-item" data-caption="Our Little Foal" data-file="assets/images/gallery/petting-zoo-20-large.webp">
-                                <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/petting-zoo-20.webp" alt="A fluffy brown foal standing on the grass in front of a flowering bush." width="640" height="853" loading="lazy" decoding="async">
+                                <picture><source type="image/avif" srcset="assets/images/gallery/petting-zoo-20-480.avif 480w, assets/images/gallery/petting-zoo-20.avif 720w, assets/images/gallery/petting-zoo-20-large.avif 750w" sizes="(max-width: 620px) 82vw, (max-width: 900px) 40vw, 520px"><img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/petting-zoo-20.webp" srcset="assets/images/gallery/petting-zoo-20-480.webp 480w, assets/images/gallery/petting-zoo-20.webp 720w, assets/images/gallery/petting-zoo-20-large.webp 750w" sizes="(max-width: 620px) 82vw, (max-width: 900px) 40vw, 520px" alt="A fluffy brown foal standing on the grass in front of a flowering bush." width="720" height="960" loading="lazy" decoding="async"></picture>
                                 <span class="gallery-label"><span class="gallery-chip">Petting Zoo</span> Our Little Foal</span>
                             </button>
                         </li>
                         <li class="accent-blue">
                             <button type="button" class="gallery-item" data-caption="Fruit Platters" data-file="assets/images/gallery/fun-days-14-large.webp">
-                                <img class="gallery-photo" src="assets/images/gallery/fun-days-14.webp" alt="Three big platters of cut fruit: watermelon, papaya, oranges, grapes, bananas, pears and kiwi." width="800" height="396" loading="lazy" decoding="async">
+                                <picture><source type="image/avif" srcset="assets/images/gallery/fun-days-14-480.avif 480w, assets/images/gallery/fun-days-14.avif 720w, assets/images/gallery/fun-days-14-large.avif 1000w" sizes="(max-width: 620px) 82vw, (max-width: 900px) 40vw, 520px"><img class="gallery-photo" src="assets/images/gallery/fun-days-14.webp" srcset="assets/images/gallery/fun-days-14-480.webp 480w, assets/images/gallery/fun-days-14.webp 720w, assets/images/gallery/fun-days-14-large.webp 1000w" sizes="(max-width: 620px) 82vw, (max-width: 900px) 40vw, 520px" alt="Three big platters of cut fruit: watermelon, papaya, oranges, grapes, bananas, pears and kiwi." width="720" height="357" loading="lazy" decoding="async"></picture>
                                 <span class="gallery-label"><span class="gallery-chip">Fun Days</span> Fruit Platters</span>
                             </button>
                         </li>
                         <li class="accent-violet">
                             <button type="button" class="gallery-item" data-caption="Cup Stilts" data-file="assets/images/gallery/sports-day-03-large.webp">
-                                <img class="gallery-photo" style="--pos:50% 65%" src="assets/images/gallery/sports-day-03.webp" alt="Two girls walking across the grass on cup stilts." width="640" height="853" loading="lazy" decoding="async">
+                                <picture><source type="image/avif" srcset="assets/images/gallery/sports-day-03-480.avif 480w, assets/images/gallery/sports-day-03.avif 720w, assets/images/gallery/sports-day-03-large.avif 750w" sizes="(max-width: 620px) 82vw, (max-width: 900px) 40vw, 520px"><img class="gallery-photo" style="--pos:50% 65%" src="assets/images/gallery/sports-day-03.webp" srcset="assets/images/gallery/sports-day-03-480.webp 480w, assets/images/gallery/sports-day-03.webp 720w, assets/images/gallery/sports-day-03-large.webp 750w" sizes="(max-width: 620px) 82vw, (max-width: 900px) 40vw, 520px" alt="Two girls walking across the grass on cup stilts." width="720" height="960" loading="lazy" decoding="async"></picture>
                                 <span class="gallery-label"><span class="gallery-chip">Sports Day</span> Cup Stilts</span>
                             </button>
                         </li>
@@ -964,55 +967,55 @@
                         <ul class="gallery-grid">
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Our Ongwediva Classrooms" data-file="assets/images/gallery/ongwediva-campus-03-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-03.webp" alt="The orange classroom building at our Ongwediva campus, with painted tyres and toy cars in the front play area." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/ongwediva-campus-03-480.avif 480w, assets/images/gallery/ongwediva-campus-03.avif 720w, assets/images/gallery/ongwediva-campus-03-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-03.webp" srcset="assets/images/gallery/ongwediva-campus-03-480.webp 480w, assets/images/gallery/ongwediva-campus-03.webp 720w, assets/images/gallery/ongwediva-campus-03-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="The orange classroom building at our Ongwediva campus, with painted tyres and toy cars in the front play area." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Our Ongwediva Classrooms</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Jungle Gym &amp; Merry-go-round" data-file="assets/images/gallery/ongwediva-campus-07-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-07.webp" alt="A colourful jungle gym and a merry-go-round beside a big shade tree at our Ongwediva campus." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/ongwediva-campus-07-480.avif 480w, assets/images/gallery/ongwediva-campus-07.avif 720w, assets/images/gallery/ongwediva-campus-07-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-07.webp" srcset="assets/images/gallery/ongwediva-campus-07-480.webp 480w, assets/images/gallery/ongwediva-campus-07.webp 720w, assets/images/gallery/ongwediva-campus-07-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A colourful jungle gym and a merry-go-round beside a big shade tree at our Ongwediva campus." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Jungle Gym &amp; Merry-go-round</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Tyre Trail" data-file="assets/images/gallery/ongwediva-campus-08-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-08.webp" alt="Painted tyres along a paved path, with ride-on toys and a wooden play fort under the trees at our Ongwediva campus." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/ongwediva-campus-08-480.avif 480w, assets/images/gallery/ongwediva-campus-08.avif 720w, assets/images/gallery/ongwediva-campus-08-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-08.webp" srcset="assets/images/gallery/ongwediva-campus-08-480.webp 480w, assets/images/gallery/ongwediva-campus-08.webp 720w, assets/images/gallery/ongwediva-campus-08-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Painted tyres along a paved path, with ride-on toys and a wooden play fort under the trees at our Ongwediva campus." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Tyre Trail</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Wooden Play Fort" data-file="assets/images/gallery/ongwediva-campus-06-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-06.webp" alt="A wooden play fort with slides and a climbing frame at our Ongwediva campus." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/ongwediva-campus-06-480.avif 480w, assets/images/gallery/ongwediva-campus-06.avif 720w, assets/images/gallery/ongwediva-campus-06-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-06.webp" srcset="assets/images/gallery/ongwediva-campus-06-480.webp 480w, assets/images/gallery/ongwediva-campus-06.webp 720w, assets/images/gallery/ongwediva-campus-06-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A wooden play fort with slides and a climbing frame at our Ongwediva campus." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Wooden Play Fort</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Swings" data-file="assets/images/gallery/ongwediva-campus-05-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-05.webp" alt="Blue and yellow swings in the sandpit, in front of a painted mural wall at our Ongwediva campus." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/ongwediva-campus-05-480.avif 480w, assets/images/gallery/ongwediva-campus-05.avif 720w, assets/images/gallery/ongwediva-campus-05-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-05.webp" srcset="assets/images/gallery/ongwediva-campus-05-480.webp 480w, assets/images/gallery/ongwediva-campus-05.webp 720w, assets/images/gallery/ongwediva-campus-05-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Blue and yellow swings in the sandpit, in front of a painted mural wall at our Ongwediva campus." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Swings</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Painted Tyre Sandpit" data-file="assets/images/gallery/ongwediva-campus-01-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-01.webp" alt="Rows of brightly painted tyres in the sandpit at our Ongwediva campus playground." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/ongwediva-campus-01-480.avif 480w, assets/images/gallery/ongwediva-campus-01.avif 720w, assets/images/gallery/ongwediva-campus-01-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-01.webp" srcset="assets/images/gallery/ongwediva-campus-01-480.webp 480w, assets/images/gallery/ongwediva-campus-01.webp 720w, assets/images/gallery/ongwediva-campus-01-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Rows of brightly painted tyres in the sandpit at our Ongwediva campus playground." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Painted Tyre Sandpit</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Classroom" data-file="assets/images/gallery/ongwediva-campus-09-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-09.webp" alt="A bright green classroom with wooden tables, toy shelves and an apple mural at our Ongwediva campus." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/ongwediva-campus-09-480.avif 480w, assets/images/gallery/ongwediva-campus-09.avif 720w, assets/images/gallery/ongwediva-campus-09-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-09.webp" srcset="assets/images/gallery/ongwediva-campus-09-480.webp 480w, assets/images/gallery/ongwediva-campus-09.webp 720w, assets/images/gallery/ongwediva-campus-09-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A bright green classroom with wooden tables, toy shelves and an apple mural at our Ongwediva campus." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Classroom</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Our Hall" data-file="assets/images/gallery/ongwediva-campus-10-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-10.webp" alt="Long wooden tables and benches in a hall with a red barn mural at our Ongwediva campus." width="640" height="851" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/ongwediva-campus-10-480.avif 480w, assets/images/gallery/ongwediva-campus-10.avif 720w, assets/images/gallery/ongwediva-campus-10-large.avif 752w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-10.webp" srcset="assets/images/gallery/ongwediva-campus-10-480.webp 480w, assets/images/gallery/ongwediva-campus-10.webp 720w, assets/images/gallery/ongwediva-campus-10-large.webp 752w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Long wooden tables and benches in a hall with a red barn mural at our Ongwediva campus." width="720" height="958" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Our Hall</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Classroom Corner" data-file="assets/images/gallery/ongwediva-campus-11-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-11.webp" alt="A classroom with group tables, a teacher&rsquo;s desk and a shapes chart at our Ongwediva campus." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/ongwediva-campus-11-480.avif 480w, assets/images/gallery/ongwediva-campus-11.avif 720w, assets/images/gallery/ongwediva-campus-11-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/ongwediva-campus-11.webp" srcset="assets/images/gallery/ongwediva-campus-11-480.webp 480w, assets/images/gallery/ongwediva-campus-11.webp 720w, assets/images/gallery/ongwediva-campus-11-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A classroom with group tables, a teacher&rsquo;s desk and a shapes chart at our Ongwediva campus." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Classroom Corner</span>
                                 </button>
                             </li>
@@ -1031,55 +1034,55 @@
                         <ul class="gallery-grid">
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Our Okatana Classrooms" data-file="assets/images/gallery/okatana-campus-01-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/okatana-campus-01.webp" alt="The brick classroom block at our Okatana campus, with its wide doors open onto blue chairs and tables." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/okatana-campus-01-480.avif 480w, assets/images/gallery/okatana-campus-01.avif 720w, assets/images/gallery/okatana-campus-01-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/okatana-campus-01.webp" srcset="assets/images/gallery/okatana-campus-01-480.webp 480w, assets/images/gallery/okatana-campus-01.webp 720w, assets/images/gallery/okatana-campus-01-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="The brick classroom block at our Okatana campus, with its wide doors open onto blue chairs and tables." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Our Okatana Classrooms</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Climbing Fort &amp; Tyres" data-file="assets/images/gallery/okatana-campus-13-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/okatana-campus-13.webp" alt="A wooden climbing fort and brightly painted tyres under shady trees at our Okatana campus, with ponies grazing behind." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/okatana-campus-13-480.avif 480w, assets/images/gallery/okatana-campus-13.avif 720w, assets/images/gallery/okatana-campus-13-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/okatana-campus-13.webp" srcset="assets/images/gallery/okatana-campus-13-480.webp 480w, assets/images/gallery/okatana-campus-13.webp 720w, assets/images/gallery/okatana-campus-13-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A wooden climbing fort and brightly painted tyres under shady trees at our Okatana campus, with ponies grazing behind." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Climbing Fort &amp; Tyres</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Jungle Gym" data-file="assets/images/gallery/okatana-campus-12-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/okatana-campus-12.webp" alt="A long wooden jungle gym with a slide and a row of painted tyres at our Okatana campus." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/okatana-campus-12-480.avif 480w, assets/images/gallery/okatana-campus-12.avif 720w, assets/images/gallery/okatana-campus-12-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/okatana-campus-12.webp" srcset="assets/images/gallery/okatana-campus-12-480.webp 480w, assets/images/gallery/okatana-campus-12.webp 720w, assets/images/gallery/okatana-campus-12-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A long wooden jungle gym with a slide and a row of painted tyres at our Okatana campus." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Jungle Gym</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Merry-go-round" data-file="assets/images/gallery/okatana-campus-15-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/okatana-campus-15.webp" alt="A colourful merry-go-round and slide in the shade of tall trees at our Okatana campus." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/okatana-campus-15-480.avif 480w, assets/images/gallery/okatana-campus-15.avif 720w, assets/images/gallery/okatana-campus-15-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/okatana-campus-15.webp" srcset="assets/images/gallery/okatana-campus-15-480.webp 480w, assets/images/gallery/okatana-campus-15.webp 720w, assets/images/gallery/okatana-campus-15-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A colourful merry-go-round and slide in the shade of tall trees at our Okatana campus." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Merry-go-round</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Climbing Net" data-file="assets/images/gallery/okatana-campus-07-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/okatana-campus-07.webp" alt="A wooden play fort with a rope climbing net at our Okatana campus." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/okatana-campus-07-480.avif 480w, assets/images/gallery/okatana-campus-07.avif 720w, assets/images/gallery/okatana-campus-07-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/okatana-campus-07.webp" srcset="assets/images/gallery/okatana-campus-07-480.webp 480w, assets/images/gallery/okatana-campus-07.webp 720w, assets/images/gallery/okatana-campus-07-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A wooden play fort with a rope climbing net at our Okatana campus." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Climbing Net</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Shaded Sandpit" data-file="assets/images/gallery/okatana-campus-08-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/okatana-campus-08.webp" alt="A shaded sandpit ringed with painted tyres and a basket of toys at our Okatana campus." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/okatana-campus-08-480.avif 480w, assets/images/gallery/okatana-campus-08.avif 720w, assets/images/gallery/okatana-campus-08-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/okatana-campus-08.webp" srcset="assets/images/gallery/okatana-campus-08-480.webp 480w, assets/images/gallery/okatana-campus-08.webp 720w, assets/images/gallery/okatana-campus-08-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A shaded sandpit ringed with painted tyres and a basket of toys at our Okatana campus." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Shaded Sandpit</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Open Lawn" data-file="assets/images/gallery/okatana-campus-06-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/okatana-campus-06.webp" alt="A wide lawn and sand play area with palm trees at our Okatana campus." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/okatana-campus-06-480.avif 480w, assets/images/gallery/okatana-campus-06.avif 720w, assets/images/gallery/okatana-campus-06-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/okatana-campus-06.webp" srcset="assets/images/gallery/okatana-campus-06-480.webp 480w, assets/images/gallery/okatana-campus-06.webp 720w, assets/images/gallery/okatana-campus-06-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A wide lawn and sand play area with palm trees at our Okatana campus." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Open Lawn</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Classroom" data-file="assets/images/gallery/okatana-campus-04-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/okatana-campus-04.webp" alt="A yellow classroom with a maths wall, alphabet posters and red chairs at our Okatana campus." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/okatana-campus-04-480.avif 480w, assets/images/gallery/okatana-campus-04.avif 720w, assets/images/gallery/okatana-campus-04-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/okatana-campus-04.webp" srcset="assets/images/gallery/okatana-campus-04-480.webp 480w, assets/images/gallery/okatana-campus-04.webp 720w, assets/images/gallery/okatana-campus-04-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A yellow classroom with a maths wall, alphabet posters and red chairs at our Okatana campus." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Classroom</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Reading Corner" data-file="assets/images/gallery/okatana-campus-05-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/okatana-campus-05.webp" alt="A reading corner with blue shelves full of books and a foosball table at our Okatana campus." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/okatana-campus-05-480.avif 480w, assets/images/gallery/okatana-campus-05.avif 720w, assets/images/gallery/okatana-campus-05-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/okatana-campus-05.webp" srcset="assets/images/gallery/okatana-campus-05-480.webp 480w, assets/images/gallery/okatana-campus-05.webp 720w, assets/images/gallery/okatana-campus-05-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A reading corner with blue shelves full of books and a foosball table at our Okatana campus." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Reading Corner</span>
                                 </button>
                             </li>
@@ -1098,67 +1101,67 @@
                         <ul class="gallery-grid">
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Shapes &amp; Patterns" data-file="assets/images/gallery/educational-activities-08-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 12%" src="assets/images/gallery/educational-activities-08.webp" alt="A smiling child fitting colourful shape tiles into a pattern board at a classroom table." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-08-480.avif 480w, assets/images/gallery/educational-activities-08.avif 720w, assets/images/gallery/educational-activities-08-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 12%" src="assets/images/gallery/educational-activities-08.webp" srcset="assets/images/gallery/educational-activities-08-480.webp 480w, assets/images/gallery/educational-activities-08.webp 720w, assets/images/gallery/educational-activities-08-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A smiling child fitting colourful shape tiles into a pattern board at a classroom table." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Shapes &amp; Patterns</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Linking Chains" data-file="assets/images/gallery/educational-activities-10-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 45%" src="assets/images/gallery/educational-activities-10.webp" alt="A smiling child in an orange Leer Speel-Speel shirt linking colourful plastic chains at a classroom table." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-10-480.avif 480w, assets/images/gallery/educational-activities-10.avif 720w, assets/images/gallery/educational-activities-10-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 45%" src="assets/images/gallery/educational-activities-10.webp" srcset="assets/images/gallery/educational-activities-10-480.webp 480w, assets/images/gallery/educational-activities-10.webp 720w, assets/images/gallery/educational-activities-10-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A smiling child in an orange Leer Speel-Speel shirt linking colourful plastic chains at a classroom table." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Linking Chains</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Hoop Hopping" data-file="assets/images/gallery/educational-activities-02-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 30%" src="assets/images/gallery/educational-activities-02.webp" alt="Children hopping through a row of colourful hoops on the school lawn." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-02-480.avif 480w, assets/images/gallery/educational-activities-02.avif 720w, assets/images/gallery/educational-activities-02-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 30%" src="assets/images/gallery/educational-activities-02.webp" srcset="assets/images/gallery/educational-activities-02-480.webp 480w, assets/images/gallery/educational-activities-02.webp 720w, assets/images/gallery/educational-activities-02-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Children hopping through a row of colourful hoops on the school lawn." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Hoop Hopping</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Bean Bag Toss" data-file="assets/images/gallery/educational-activities-01-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/educational-activities-01.webp" alt="A child throwing a bean bag at a hoop target on the lawn while classmates watch." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-01-480.avif 480w, assets/images/gallery/educational-activities-01.avif 720w, assets/images/gallery/educational-activities-01-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/educational-activities-01.webp" srcset="assets/images/gallery/educational-activities-01-480.webp 480w, assets/images/gallery/educational-activities-01.webp 720w, assets/images/gallery/educational-activities-01-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A child throwing a bean bag at a hoop target on the lawn while classmates watch." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Bean Bag Toss</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Ball Games" data-file="assets/images/gallery/educational-activities-04-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/educational-activities-04.webp" alt="Children playing a catching game with buckets, cones and coloured balls under a big tree." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-04-480.avif 480w, assets/images/gallery/educational-activities-04.avif 720w, assets/images/gallery/educational-activities-04-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/educational-activities-04.webp" srcset="assets/images/gallery/educational-activities-04-480.webp 480w, assets/images/gallery/educational-activities-04.webp 720w, assets/images/gallery/educational-activities-04-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Children playing a catching game with buckets, cones and coloured balls under a big tree." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Ball Games</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Fruit Photo Frame" data-file="assets/images/gallery/educational-activities-13-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 40%" src="assets/images/gallery/educational-activities-13.webp" alt="A smiling girl posing inside a big &ldquo;Yummy Fruit&rdquo; photo frame decorated with cartoon fruit." width="640" height="855" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-13-480.avif 480w, assets/images/gallery/educational-activities-13.avif 720w, assets/images/gallery/educational-activities-13-large.avif 748w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 40%" src="assets/images/gallery/educational-activities-13.webp" srcset="assets/images/gallery/educational-activities-13-480.webp 480w, assets/images/gallery/educational-activities-13.webp 720w, assets/images/gallery/educational-activities-13-large.webp 748w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A smiling girl posing inside a big &ldquo;Yummy Fruit&rdquo; photo frame decorated with cartoon fruit." width="720" height="962" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Fruit Photo Frame</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Water Play" data-file="assets/images/gallery/educational-activities-14-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 45%" src="assets/images/gallery/educational-activities-14.webp" alt="Children sitting around a red water tray full of coloured balls, splashing with their hands and feet." width="640" height="855" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-14-480.avif 480w, assets/images/gallery/educational-activities-14.avif 720w, assets/images/gallery/educational-activities-14-large.avif 748w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 45%" src="assets/images/gallery/educational-activities-14.webp" srcset="assets/images/gallery/educational-activities-14-480.webp 480w, assets/images/gallery/educational-activities-14.webp 720w, assets/images/gallery/educational-activities-14-large.webp 748w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Children sitting around a red water tray full of coloured balls, splashing with their hands and feet." width="720" height="962" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Water Play</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Outdoor Games" data-file="assets/images/gallery/educational-activities-03-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 80%" src="assets/images/gallery/educational-activities-03.webp" alt="Children in navy school tracksuits running during an outdoor game under the trees." width="800" height="545" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-03-480.avif 480w, assets/images/gallery/educational-activities-03.avif 720w, assets/images/gallery/educational-activities-03-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 80%" src="assets/images/gallery/educational-activities-03.webp" srcset="assets/images/gallery/educational-activities-03-480.webp 480w, assets/images/gallery/educational-activities-03.webp 720w, assets/images/gallery/educational-activities-03-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Children in navy school tracksuits running during an outdoor game under the trees." width="720" height="490" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Outdoor Games</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Stacking &amp; Sorting" data-file="assets/images/gallery/educational-activities-09-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/educational-activities-09.webp" alt="A child proudly holding up a wooden stacking-ring toy in the classroom." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-09-480.avif 480w, assets/images/gallery/educational-activities-09.avif 720w, assets/images/gallery/educational-activities-09-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/educational-activities-09.webp" srcset="assets/images/gallery/educational-activities-09-480.webp 480w, assets/images/gallery/educational-activities-09.webp 720w, assets/images/gallery/educational-activities-09-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A child proudly holding up a wooden stacking-ring toy in the classroom." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Stacking &amp; Sorting</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Building with Blocks" data-file="assets/images/gallery/educational-activities-11-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 30%" src="assets/images/gallery/educational-activities-11.webp" alt="Two children building with wooden shape blocks and gears at a classroom table." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-11-480.avif 480w, assets/images/gallery/educational-activities-11.avif 720w, assets/images/gallery/educational-activities-11-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 30%" src="assets/images/gallery/educational-activities-11.webp" srcset="assets/images/gallery/educational-activities-11-480.webp 480w, assets/images/gallery/educational-activities-11.webp 720w, assets/images/gallery/educational-activities-11-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Two children building with wooden shape blocks and gears at a classroom table." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Building with Blocks</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Playdough Numbers" data-file="assets/images/gallery/educational-activities-12-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 62%" src="assets/images/gallery/educational-activities-12.webp" alt="A child shaping playdough numbers on a number mat, with classmates working behind." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/educational-activities-12-480.avif 480w, assets/images/gallery/educational-activities-12.avif 720w, assets/images/gallery/educational-activities-12-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 62%" src="assets/images/gallery/educational-activities-12.webp" srcset="assets/images/gallery/educational-activities-12-480.webp 480w, assets/images/gallery/educational-activities-12.webp 720w, assets/images/gallery/educational-activities-12-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A child shaping playdough numbers on a number mat, with classmates working behind." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Playdough Numbers</span>
                                 </button>
                             </li>
@@ -1177,67 +1180,67 @@
                         <ul class="gallery-grid">
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Our Pony" data-file="assets/images/gallery/petting-zoo-05-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/petting-zoo-05.webp" alt="A black-and-white pony standing in its stable." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/petting-zoo-05-480.avif 480w, assets/images/gallery/petting-zoo-05.avif 720w, assets/images/gallery/petting-zoo-05-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/petting-zoo-05.webp" srcset="assets/images/gallery/petting-zoo-05-480.webp 480w, assets/images/gallery/petting-zoo-05.webp 720w, assets/images/gallery/petting-zoo-05-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A black-and-white pony standing in its stable." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Our Pony</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Meeting the Pony" data-file="assets/images/gallery/petting-zoo-10-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/petting-zoo-10.webp" alt="Children reaching over the fence to stroke a pony's nose." width="800" height="599" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/petting-zoo-10-480.avif 480w, assets/images/gallery/petting-zoo-10.avif 720w, assets/images/gallery/petting-zoo-10-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/petting-zoo-10.webp" srcset="assets/images/gallery/petting-zoo-10-480.webp 480w, assets/images/gallery/petting-zoo-10.webp 720w, assets/images/gallery/petting-zoo-10-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Children reaching over the fence to stroke a pony's nose." width="720" height="539" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Meeting the Pony</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Feeding the Birds" data-file="assets/images/gallery/petting-zoo-11-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 40%" src="assets/images/gallery/petting-zoo-11.webp" alt="Three smiling children with feed cups in the bird enclosure." width="800" height="599" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/petting-zoo-11-480.avif 480w, assets/images/gallery/petting-zoo-11.avif 720w, assets/images/gallery/petting-zoo-11-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 40%" src="assets/images/gallery/petting-zoo-11.webp" srcset="assets/images/gallery/petting-zoo-11-480.webp 480w, assets/images/gallery/petting-zoo-11.webp 720w, assets/images/gallery/petting-zoo-11-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Three smiling children with feed cups in the bird enclosure." width="720" height="539" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Feeding the Birds</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Grooming the Pony" data-file="assets/images/gallery/petting-zoo-16-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 30%" src="assets/images/gallery/petting-zoo-16.webp" alt="A child brushing a pony while classmates and a teacher look on." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/petting-zoo-16-480.avif 480w, assets/images/gallery/petting-zoo-16.avif 720w, assets/images/gallery/petting-zoo-16-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 30%" src="assets/images/gallery/petting-zoo-16.webp" srcset="assets/images/gallery/petting-zoo-16-480.webp 480w, assets/images/gallery/petting-zoo-16.webp 720w, assets/images/gallery/petting-zoo-16-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A child brushing a pony while classmates and a teacher look on." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Grooming the Pony</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Splash Time" data-file="assets/images/gallery/petting-zoo-02-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/petting-zoo-02.webp" alt="A duck spreading its wings in the pond while others swim by." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/petting-zoo-02-480.avif 480w, assets/images/gallery/petting-zoo-02.avif 720w, assets/images/gallery/petting-zoo-02-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/petting-zoo-02.webp" srcset="assets/images/gallery/petting-zoo-02-480.webp 480w, assets/images/gallery/petting-zoo-02.webp 720w, assets/images/gallery/petting-zoo-02-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A duck spreading its wings in the pond while others swim by." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Splash Time</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Feeding the Pony" data-file="assets/images/gallery/petting-zoo-14-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 25%" src="assets/images/gallery/petting-zoo-14.webp" alt="Children pouring feed into a pony's trough." width="640" height="776" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/petting-zoo-14-480.avif 480w, assets/images/gallery/petting-zoo-14.avif 720w, assets/images/gallery/petting-zoo-14-large.avif 825w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 25%" src="assets/images/gallery/petting-zoo-14.webp" srcset="assets/images/gallery/petting-zoo-14-480.webp 480w, assets/images/gallery/petting-zoo-14.webp 720w, assets/images/gallery/petting-zoo-14-large.webp 825w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Children pouring feed into a pony's trough." width="720" height="873" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Feeding the Pony</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Our Turkeys" data-file="assets/images/gallery/petting-zoo-07-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 70%" src="assets/images/gallery/petting-zoo-07.webp" alt="Four turkeys strutting on the grass." width="640" height="629" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/petting-zoo-07-480.avif 480w, assets/images/gallery/petting-zoo-07.avif 720w, assets/images/gallery/petting-zoo-07-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 70%" src="assets/images/gallery/petting-zoo-07.webp" srcset="assets/images/gallery/petting-zoo-07-480.webp 480w, assets/images/gallery/petting-zoo-07.webp 720w, assets/images/gallery/petting-zoo-07-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Four turkeys strutting on the grass." width="720" height="707" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Our Turkeys</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Collecting Eggs" data-file="assets/images/gallery/petting-zoo-15-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 85%" src="assets/images/gallery/petting-zoo-15.webp" alt="Children holding up eggs and feed bowls outside the animal enclosures." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/petting-zoo-15-480.avif 480w, assets/images/gallery/petting-zoo-15.avif 720w, assets/images/gallery/petting-zoo-15-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 85%" src="assets/images/gallery/petting-zoo-15.webp" srcset="assets/images/gallery/petting-zoo-15-480.webp 480w, assets/images/gallery/petting-zoo-15.webp 720w, assets/images/gallery/petting-zoo-15-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Children holding up eggs and feed bowls outside the animal enclosures." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Collecting Eggs</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="A New Foal" data-file="assets/images/gallery/petting-zoo-08-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/petting-zoo-08.webp" alt="A young brown foal standing in long grass." width="800" height="697" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/petting-zoo-08-480.avif 480w, assets/images/gallery/petting-zoo-08.avif 720w, assets/images/gallery/petting-zoo-08-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/petting-zoo-08.webp" srcset="assets/images/gallery/petting-zoo-08-480.webp 480w, assets/images/gallery/petting-zoo-08.webp 720w, assets/images/gallery/petting-zoo-08-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A young brown foal standing in long grass." width="720" height="627" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">A New Foal</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Our Goose" data-file="assets/images/gallery/petting-zoo-04-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 55%" src="assets/images/gallery/petting-zoo-04.webp" alt="A white goose stretching its wings beside a small pond." width="640" height="800" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/petting-zoo-04-480.avif 480w, assets/images/gallery/petting-zoo-04.avif 720w, assets/images/gallery/petting-zoo-04-large.avif 800w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 55%" src="assets/images/gallery/petting-zoo-04.webp" srcset="assets/images/gallery/petting-zoo-04-480.webp 480w, assets/images/gallery/petting-zoo-04.webp 720w, assets/images/gallery/petting-zoo-04-large.webp 800w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A white goose stretching its wings beside a small pond." width="720" height="900" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Our Goose</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Our Little Foal" data-file="assets/images/gallery/petting-zoo-20-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/petting-zoo-20.webp" alt="A fluffy brown foal standing on the grass in front of a flowering bush." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/petting-zoo-20-480.avif 480w, assets/images/gallery/petting-zoo-20.avif 720w, assets/images/gallery/petting-zoo-20-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/petting-zoo-20.webp" srcset="assets/images/gallery/petting-zoo-20-480.webp 480w, assets/images/gallery/petting-zoo-20.webp 720w, assets/images/gallery/petting-zoo-20-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A fluffy brown foal standing on the grass in front of a flowering bush." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Our Little Foal</span>
                                 </button>
                             </li>
@@ -1256,61 +1259,61 @@
                         <ul class="gallery-grid">
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Paper Flower Day" data-file="assets/images/gallery/fun-days-01-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/fun-days-01.webp" alt="Children on the school lawn holding up big paper-plate flowers they made." width="800" height="484" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/fun-days-01-480.avif 480w, assets/images/gallery/fun-days-01.avif 720w, assets/images/gallery/fun-days-01-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/fun-days-01.webp" srcset="assets/images/gallery/fun-days-01-480.webp 480w, assets/images/gallery/fun-days-01.webp 720w, assets/images/gallery/fun-days-01-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Children on the school lawn holding up big paper-plate flowers they made." width="720" height="435" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Paper Flower Day</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Wild Friends" data-file="assets/images/gallery/fun-days-11-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/fun-days-11.webp" alt="Four children in paper animal masks holding party bags beside a painted wall." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/fun-days-11-480.avif 480w, assets/images/gallery/fun-days-11.avif 720w, assets/images/gallery/fun-days-11-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/fun-days-11.webp" srcset="assets/images/gallery/fun-days-11-480.webp 480w, assets/images/gallery/fun-days-11.webp 720w, assets/images/gallery/fun-days-11-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Four children in paper animal masks holding party bags beside a painted wall." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Wild Friends</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Animal Mask Day" data-file="assets/images/gallery/fun-days-10-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 30%" src="assets/images/gallery/fun-days-10.webp" alt="A group of children wearing paper animal masks and holding party bags." width="800" height="656" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/fun-days-10-480.avif 480w, assets/images/gallery/fun-days-10.avif 720w, assets/images/gallery/fun-days-10-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 30%" src="assets/images/gallery/fun-days-10.webp" srcset="assets/images/gallery/fun-days-10-480.webp 480w, assets/images/gallery/fun-days-10.webp 720w, assets/images/gallery/fun-days-10-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A group of children wearing paper animal masks and holding party bags." width="720" height="591" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Animal Mask Day</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Decorating Cupcakes" data-file="assets/images/gallery/fun-days-08-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 45%" src="assets/images/gallery/fun-days-08.webp" alt="Three children in hair nets icing and decorating cupcakes." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/fun-days-08-480.avif 480w, assets/images/gallery/fun-days-08.avif 720w, assets/images/gallery/fun-days-08-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 45%" src="assets/images/gallery/fun-days-08.webp" srcset="assets/images/gallery/fun-days-08-480.webp 480w, assets/images/gallery/fun-days-08.webp 720w, assets/images/gallery/fun-days-08-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Three children in hair nets icing and decorating cupcakes." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Decorating Cupcakes</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Cupcakes Galore" data-file="assets/images/gallery/fun-days-04-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 72%" src="assets/images/gallery/fun-days-04.webp" alt="Trays of cupcakes with sprinkles and icing flowers on a party table." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/fun-days-04-480.avif 480w, assets/images/gallery/fun-days-04.avif 720w, assets/images/gallery/fun-days-04-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 72%" src="assets/images/gallery/fun-days-04.webp" srcset="assets/images/gallery/fun-days-04-480.webp 480w, assets/images/gallery/fun-days-04.webp 720w, assets/images/gallery/fun-days-04-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Trays of cupcakes with sprinkles and icing flowers on a party table." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Cupcakes Galore</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Party Treats" data-file="assets/images/gallery/fun-days-03-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 72%" src="assets/images/gallery/fun-days-03.webp" alt="A party table with doughnuts, muffins and a fruit platter." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/fun-days-03-480.avif 480w, assets/images/gallery/fun-days-03.avif 720w, assets/images/gallery/fun-days-03-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 72%" src="assets/images/gallery/fun-days-03.webp" srcset="assets/images/gallery/fun-days-03-480.webp 480w, assets/images/gallery/fun-days-03.webp 720w, assets/images/gallery/fun-days-03-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A party table with doughnuts, muffins and a fruit platter." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Party Treats</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Picnic Time" data-file="assets/images/gallery/fun-days-13-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 70%" src="assets/images/gallery/fun-days-13.webp" alt="Children smiling around a picnic table with snacks and drinks at the playground." width="800" height="600" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/fun-days-13-480.avif 480w, assets/images/gallery/fun-days-13.avif 720w, assets/images/gallery/fun-days-13-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 70%" src="assets/images/gallery/fun-days-13.webp" srcset="assets/images/gallery/fun-days-13-480.webp 480w, assets/images/gallery/fun-days-13.webp 720w, assets/images/gallery/fun-days-13-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Children smiling around a picnic table with snacks and drinks at the playground." width="720" height="540" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Picnic Time</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Snack Table" data-file="assets/images/gallery/fun-days-05-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 40%" src="assets/images/gallery/fun-days-05.webp" alt="A party table with popcorn, crackers, wafers and sweets." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/fun-days-05-480.avif 480w, assets/images/gallery/fun-days-05.avif 720w, assets/images/gallery/fun-days-05-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 40%" src="assets/images/gallery/fun-days-05.webp" srcset="assets/images/gallery/fun-days-05-480.webp 480w, assets/images/gallery/fun-days-05.webp 720w, assets/images/gallery/fun-days-05-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A party table with popcorn, crackers, wafers and sweets." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Snack Table</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Fruit Platters" data-file="assets/images/gallery/fun-days-14-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/fun-days-14.webp" alt="Three big platters of cut fruit: watermelon, papaya, oranges, grapes, bananas, pears and kiwi." width="800" height="396" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/fun-days-14-480.avif 480w, assets/images/gallery/fun-days-14.avif 720w, assets/images/gallery/fun-days-14-large.avif 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/fun-days-14.webp" srcset="assets/images/gallery/fun-days-14-480.webp 480w, assets/images/gallery/fun-days-14.webp 720w, assets/images/gallery/fun-days-14-large.webp 1000w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Three big platters of cut fruit: watermelon, papaya, oranges, grapes, bananas, pears and kiwi." width="720" height="357" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Fruit Platters</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Fresh Fruit Platter" data-file="assets/images/gallery/fun-days-06-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/fun-days-06.webp" alt="A round platter of sliced fresh fruit." width="640" height="641" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/fun-days-06-480.avif 480w, assets/images/gallery/fun-days-06.avif 720w, assets/images/gallery/fun-days-06-large.avif 864w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" src="assets/images/gallery/fun-days-06.webp" srcset="assets/images/gallery/fun-days-06-480.webp 480w, assets/images/gallery/fun-days-06.webp 720w, assets/images/gallery/fun-days-06-large.webp 864w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A round platter of sliced fresh fruit." width="720" height="722" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Fresh Fruit Platter</span>
                                 </button>
                             </li>
@@ -1328,61 +1331,61 @@
                         <ul class="gallery-grid">
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Chasing Bubbles" data-file="assets/images/gallery/sports-day-01-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/sports-day-01.webp" alt="A boy in a red football kit and a girl in pink leaping up to catch bubbles on the field." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/sports-day-01-480.avif 480w, assets/images/gallery/sports-day-01.avif 720w, assets/images/gallery/sports-day-01-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/sports-day-01.webp" srcset="assets/images/gallery/sports-day-01-480.webp 480w, assets/images/gallery/sports-day-01.webp 720w, assets/images/gallery/sports-day-01-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A boy in a red football kit and a girl in pink leaping up to catch bubbles on the field." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Chasing Bubbles</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Bubble Fun" data-file="assets/images/gallery/sports-day-02-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 60%" src="assets/images/gallery/sports-day-02.webp" alt="Children reaching up to pop bubbles under the big shady trees in the playground." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/sports-day-02-480.avif 480w, assets/images/gallery/sports-day-02.avif 720w, assets/images/gallery/sports-day-02-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 60%" src="assets/images/gallery/sports-day-02.webp" srcset="assets/images/gallery/sports-day-02-480.webp 480w, assets/images/gallery/sports-day-02.webp 720w, assets/images/gallery/sports-day-02-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Children reaching up to pop bubbles under the big shady trees in the playground." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Bubble Fun</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Waiting Their Turn" data-file="assets/images/gallery/sports-day-04-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 45%" src="assets/images/gallery/sports-day-04.webp" alt="Children lined up for the cup-stilt race while a teacher helps a girl balance." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/sports-day-04-480.avif 480w, assets/images/gallery/sports-day-04.avif 720w, assets/images/gallery/sports-day-04-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 45%" src="assets/images/gallery/sports-day-04.webp" srcset="assets/images/gallery/sports-day-04-480.webp 480w, assets/images/gallery/sports-day-04.webp 720w, assets/images/gallery/sports-day-04-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Children lined up for the cup-stilt race while a teacher helps a girl balance." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Waiting Their Turn</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Cup Stilts" data-file="assets/images/gallery/sports-day-03-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 65%" src="assets/images/gallery/sports-day-03.webp" alt="Two girls walking across the grass on cup stilts." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/sports-day-03-480.avif 480w, assets/images/gallery/sports-day-03.avif 720w, assets/images/gallery/sports-day-03-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 65%" src="assets/images/gallery/sports-day-03.webp" srcset="assets/images/gallery/sports-day-03-480.webp 480w, assets/images/gallery/sports-day-03.webp 720w, assets/images/gallery/sports-day-03-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Two girls walking across the grass on cup stilts." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Cup Stilts</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="At the Climbing Frame" data-file="assets/images/gallery/sports-day-05-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 45%" src="assets/images/gallery/sports-day-05.webp" alt="A girl in a blue sports kit watching a boy climb the yellow ladder of the wooden climbing frame." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/sports-day-05-480.avif 480w, assets/images/gallery/sports-day-05.avif 720w, assets/images/gallery/sports-day-05-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 45%" src="assets/images/gallery/sports-day-05.webp" srcset="assets/images/gallery/sports-day-05-480.webp 480w, assets/images/gallery/sports-day-05.webp 720w, assets/images/gallery/sports-day-05-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A girl in a blue sports kit watching a boy climb the yellow ladder of the wooden climbing frame." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">At the Climbing Frame</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Water Challenge" data-file="assets/images/gallery/sports-day-06-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 40%" src="assets/images/gallery/sports-day-06.webp" alt="A boy in a blue cap pouring a cup of water into a bucket on a table." width="640" height="939" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/sports-day-06-480.avif 480w, assets/images/gallery/sports-day-06.avif 720w, assets/images/gallery/sports-day-06-large.avif 682w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 40%" src="assets/images/gallery/sports-day-06.webp" srcset="assets/images/gallery/sports-day-06-480.webp 480w, assets/images/gallery/sports-day-06.webp 720w, assets/images/gallery/sports-day-06-large.webp 682w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A boy in a blue cap pouring a cup of water into a bucket on a table." width="720" height="1056" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Water Challenge</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Taking a Break" data-file="assets/images/gallery/sports-day-10-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 60%" src="assets/images/gallery/sports-day-10.webp" alt="Children resting on the painted tyres at the edge of the field." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/sports-day-10-480.avif 480w, assets/images/gallery/sports-day-10.avif 720w, assets/images/gallery/sports-day-10-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 60%" src="assets/images/gallery/sports-day-10.webp" srcset="assets/images/gallery/sports-day-10-480.webp 480w, assets/images/gallery/sports-day-10.webp 720w, assets/images/gallery/sports-day-10-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Children resting on the painted tyres at the edge of the field." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Taking a Break</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Three-Legged Race" data-file="assets/images/gallery/sports-day-07-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/sports-day-07.webp" alt="Two boys with their arms around each other in the three-legged race." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/sports-day-07-480.avif 480w, assets/images/gallery/sports-day-07.avif 720w, assets/images/gallery/sports-day-07-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/sports-day-07.webp" srcset="assets/images/gallery/sports-day-07-480.webp 480w, assets/images/gallery/sports-day-07.webp 720w, assets/images/gallery/sports-day-07-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Two boys with their arms around each other in the three-legged race." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Three-Legged Race</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Three-Legged Pair" data-file="assets/images/gallery/sports-day-08-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/sports-day-08.webp" alt="Two little girls holding hands, their legs strapped together for the three-legged race." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/sports-day-08-480.avif 480w, assets/images/gallery/sports-day-08.avif 720w, assets/images/gallery/sports-day-08-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/sports-day-08.webp" srcset="assets/images/gallery/sports-day-08-480.webp 480w, assets/images/gallery/sports-day-08.webp 720w, assets/images/gallery/sports-day-08-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="Two little girls holding hands, their legs strapped together for the three-legged race." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Three-Legged Pair</span>
                                 </button>
                             </li>
                             <li>
                                 <button type="button" class="gallery-item" data-caption="Ball Balance" data-file="assets/images/gallery/sports-day-09-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/sports-day-09.webp" alt="A boy in red balancing a green ball as he walks past an orange cone." width="640" height="853" loading="lazy" decoding="async">
+                                    <picture><source type="image/avif" srcset="assets/images/gallery/sports-day-09-480.avif 480w, assets/images/gallery/sports-day-09.avif 720w, assets/images/gallery/sports-day-09-large.avif 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px"><img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/sports-day-09.webp" srcset="assets/images/gallery/sports-day-09-480.webp 480w, assets/images/gallery/sports-day-09.webp 720w, assets/images/gallery/sports-day-09-large.webp 750w" sizes="(max-width: 620px) 78vw, (max-width: 1100px) 30vw, 340px" alt="A boy in red balancing a green ball as he walks past an orange cone." width="720" height="960" loading="lazy" decoding="async"></picture>
                                     <span class="gallery-label">Ball Balance</span>
                                 </button>
                             </li>

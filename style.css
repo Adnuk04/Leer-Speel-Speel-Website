@@ -1585,6 +1585,8 @@ img, .gallery-item, .lightbox-visual {
     max-height: 70vh;
     object-fit: contain;
 }
+/* script.js hides the photo while the next one loads, then shows it (a fade, in the Motion block) */
+.lightbox-visual img.is-loading { opacity: 0; }
 .lightbox-meta {
     display: flex;
     align-items: baseline;
@@ -1783,12 +1785,19 @@ img, .gallery-item, .lightbox-visual {
     .reveal { opacity: 0; }
     .reveal.is-visible {
         opacity: 1;
-        animation: reveal-up 0.65s cubic-bezier(0.2, 0.7, 0.3, 1) var(--reveal-delay, 0s) backwards;
+        animation: reveal-up 0.32s ease-out var(--reveal-delay, 0s) backwards;
     }
-    .reveal--pop.is-visible {
-        animation-name: reveal-pop;
-        animation-timing-function: cubic-bezier(0.3, 1.4, 0.5, 1);
-    }
+    .reveal--pop.is-visible { animation-name: reveal-pop; }
+
+    /* Lazy photos fade in on their pale placeholder once loaded (script.js adds .img-fade
+       to <html> and .is-loaded to each picture); the hero is never lazy, so never held back */
+    .img-fade img[loading="lazy"]:not(.doodle) { transition: opacity 0.25s ease; }
+    .img-fade img[loading="lazy"]:not(.doodle):not(.is-loaded) { opacity: 0; }
+    .img-fade .gallery-item { background: color-mix(in srgb, var(--accent-pale, var(--color-bg-alt)) 70%, #ffffff); }
+
+    /* Lightbox: photos fade in, and a swiped photo follows the finger then slides back */
+    .lightbox-visual img { transition: opacity 0.2s ease, transform 0.25s ease; }
+    .lightbox-visual img.is-dragging { transition: none; }
 
     /* Doodles drift at different speeds so they never move in step.
        script.js pauses a section's doodles while it is off screen. */
@@ -1819,8 +1828,8 @@ img, .gallery-item, .lightbox-visual {
     .album-card:active { transform: scale(0.97); transition-duration: 0.08s; }
 }
 
-@keyframes reveal-up { from { opacity: 0; transform: translateY(28px); } }
-@keyframes reveal-pop { from { opacity: 0; transform: translateY(18px) scale(0.86); } }
+@keyframes reveal-up { from { opacity: 0; transform: translateY(16px); } }
+@keyframes reveal-pop { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
 @keyframes doodle-bob {
     0%, 100% { transform: rotate(var(--rot, 0deg)) translateY(0); }
     50% { transform: rotate(var(--rot, 0deg)) translateY(-10px); }
