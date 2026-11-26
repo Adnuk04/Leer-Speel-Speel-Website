@@ -526,8 +526,8 @@
              the album card's photo count updates automatically. Each photo has two files in
              assets/images/gallery: <name>.webp for the tile and <name>-large.webp for the lightbox
              (data-file). --pos on a tile's <img> picks the part of the photo the tile shows.
-             Albums run R, O, Y, G, V: Ongwediva Campus, Okatana Campus, Educational Activities,
-             Petting Zoo, Fun Days. Campus photos stay in their own campus album, never mixed. -->
+             Albums run R, O, Y, G, B, V: Ongwediva Campus, Okatana Campus, Educational Activities,
+             Petting Zoo, Fun Days, Sports Day. Campus photos stay in their own campus album, never mixed. -->
         <section id="gallery" class="section section-alt accent-green" aria-labelledby="gallery-heading">
             <div class="doodle-layer" aria-hidden="true">
                 <img class="doodle doodle--wiggle doodle--desk" src="assets/doodles/doodle-tree.webp" alt="" width="384" height="321" loading="lazy" decoding="async" style="--l:-34px;--b:-12px;--s:190px;--rot:-4deg;--dur:11s">
@@ -548,7 +548,7 @@
                     </p>
                 </div>
 
-                <!-- Five highlights, one per album (hand-picked copies, not pulled from the albums).
+                <!-- Six highlights, one per album (hand-picked copies, not pulled from the albums).
                      Campus photos always name their campus. On phones this list becomes a
                      swipeable carousel (see style.css). -->
                 <div class="gallery-overview">
@@ -566,21 +566,27 @@
                             </button>
                         </li>
                         <li class="accent-yellow">
-                            <button type="button" class="gallery-item" data-caption="Shapes &amp; Patterns" data-file="assets/images/gallery/educational-activities-08-large.webp">
-                                <img class="gallery-photo" style="--pos:50% 12%" src="assets/images/gallery/educational-activities-08.webp" alt="A smiling child fitting colourful shape tiles into a pattern board at a classroom table." width="640" height="853" loading="lazy" decoding="async">
-                                <span class="gallery-label"><span class="gallery-chip">Educational Activities</span> Shapes &amp; Patterns</span>
+                            <button type="button" class="gallery-item" data-caption="Fruit Photo Frame" data-file="assets/images/gallery/educational-activities-13-large.webp">
+                                <img class="gallery-photo" style="--pos:50% 40%" src="assets/images/gallery/educational-activities-13.webp" alt="A smiling girl posing inside a big &ldquo;Yummy Fruit&rdquo; photo frame decorated with cartoon fruit." width="640" height="855" loading="lazy" decoding="async">
+                                <span class="gallery-label"><span class="gallery-chip">Educational Activities</span> Fruit Photo Frame</span>
                             </button>
                         </li>
                         <li class="accent-green">
-                            <button type="button" class="gallery-item" data-caption="Meeting the Pony" data-file="assets/images/gallery/petting-zoo-10-large.webp">
-                                <img class="gallery-photo" src="assets/images/gallery/petting-zoo-10.webp" alt="Children reaching over the fence to stroke a pony's nose." width="800" height="599" loading="lazy" decoding="async">
-                                <span class="gallery-label"><span class="gallery-chip">Petting Zoo</span> Meeting the Pony</span>
+                            <button type="button" class="gallery-item" data-caption="Our Little Foal" data-file="assets/images/gallery/petting-zoo-20-large.webp">
+                                <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/petting-zoo-20.webp" alt="A fluffy brown foal standing on the grass in front of a flowering bush." width="640" height="853" loading="lazy" decoding="async">
+                                <span class="gallery-label"><span class="gallery-chip">Petting Zoo</span> Our Little Foal</span>
+                            </button>
+                        </li>
+                        <li class="accent-blue">
+                            <button type="button" class="gallery-item" data-caption="Fruit Platters" data-file="assets/images/gallery/fun-days-14-large.webp">
+                                <img class="gallery-photo" src="assets/images/gallery/fun-days-14.webp" alt="Three big platters of cut fruit: watermelon, papaya, oranges, grapes, bananas, pears and kiwi." width="800" height="396" loading="lazy" decoding="async">
+                                <span class="gallery-label"><span class="gallery-chip">Fun Days</span> Fruit Platters</span>
                             </button>
                         </li>
                         <li class="accent-violet">
-                            <button type="button" class="gallery-item" data-caption="Animal Mask Day" data-file="assets/images/gallery/fun-days-10-large.webp">
-                                <img class="gallery-photo" style="--pos:50% 30%" src="assets/images/gallery/fun-days-10.webp" alt="A group of children wearing paper animal masks and holding party bags." width="800" height="656" loading="lazy" decoding="async">
-                                <span class="gallery-label"><span class="gallery-chip">Fun Days</span> Animal Mask Day</span>
+                            <button type="button" class="gallery-item" data-caption="Cup Stilts" data-file="assets/images/gallery/sports-day-03-large.webp">
+                                <img class="gallery-photo" style="--pos:50% 65%" src="assets/images/gallery/sports-day-03.webp" alt="Two girls walking across the grass on cup stilts." width="640" height="853" loading="lazy" decoding="async">
+                                <span class="gallery-label"><span class="gallery-chip">Sports Day</span> Cup Stilts</span>
                             </button>
                         </li>
                     </ul>
@@ -824,8 +830,8 @@
                             </a>
                         </li>
 
-                        <!-- Fun Days (violet): rainbow-ordered bunting, balloons and a star; scalloped lower edge -->
-                        <li class="album-card album-card--fun-days accent-violet">
+                        <!-- Fun Days (blue): rainbow-ordered bunting, balloons and a star; scalloped lower edge -->
+                        <li class="album-card album-card--fun-days accent-blue">
                             <a class="album-art" href="#album-fun-days" tabindex="-1" aria-hidden="true">
                                 <svg viewBox="0 0 320 240" focusable="false">
                                     <path d="M18 0h284a18 18 0 0118 18v194q-20 28-40 0-20 28-40 0-20 28-40 0-20 28-40 0-20 28-40 0-20 28-40 0-20 28-40 0-20 28-40 0V18A18 18 0 0118 0z" fill="#fff8e7"/>
@@ -888,6 +894,58 @@
                                 </svg>
                                 <span>Join the Fun!</span><span class="sr-only"> (opens the Fun Days album)</span>
                                 <span class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                            </a>
+                        </li>
+                        <!-- Sports Day (violet): finish-line tape between two posts, a medal and race cones on a running track -->
+                        <li class="album-card album-card--sports-day accent-violet">
+                            <a class="album-art" href="#album-sports-day" tabindex="-1" aria-hidden="true">
+                                <svg viewBox="0 0 320 240" focusable="false">
+                                    <rect width="320" height="240" rx="18" fill="#eaf6fc"/>
+                                    <g class="sun">
+                                        <circle cx="52" cy="48" r="17" fill="#f6c443"/>
+                                        <path d="M52 22v-7M74 32l5-4M30 32l-5-4M79 52h7M18 52h7" stroke="#f28c28" stroke-width="3" stroke-linecap="round"/>
+                                    </g>
+                                    <path d="M238 64c-9 0-13-10-6-15-1-9 9-14 16-9 4-8 17-7 19 2 8-1 12 9 6 14z" fill="#ffffff"/>
+                                    <path d="M0 134q160-24 320 0v88a18 18 0 01-18 18H18a18 18 0 01-18-18z" fill="#7cc688"/>
+                                    <path d="M0 170q160-28 320 0v42q-160-28-320 0z" fill="#ec9a6a"/>
+                                    <path d="M0 184q160-28 320 0M0 198q160-28 320 0" stroke="#ffffff" stroke-width="2.5" fill="none" opacity="0.85"/>
+                                    <path d="M96 166V92M224 166V92" stroke="#16425b" stroke-width="4" stroke-linecap="round"/>
+                                    <path class="flag" d="M225 93l26 7-26 9z" fill="#a35bc9" stroke="#16425b" stroke-width="2" stroke-linejoin="round"/>
+                                    <path class="tape" d="M96 110q64 16 128 0" stroke="#e8483f" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                    <g class="medal">
+                                        <path d="M150 116l10 22 10-22" stroke="#2e9bda" stroke-width="6" fill="none" stroke-linejoin="round"/>
+                                        <circle cx="160" cy="150" r="15" fill="#f6c443" stroke="#16425b" stroke-width="3"/>
+                                        <path d="M160 141l2.8 6.2 6.7.5-5.1 4.4 1.6 6.6-6-3.6-6 3.6 1.6-6.6-5.1-4.4 6.7-.5z" fill="#f28c28"/>
+                                    </g>
+                                    <g class="cone">
+                                        <path d="M30 160l9-26 9 26z" fill="#f28c28" stroke="#16425b" stroke-width="2.5" stroke-linejoin="round"/>
+                                        <path d="M34 148h10" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                                        <path d="M26 161h26" stroke="#16425b" stroke-width="3" stroke-linecap="round"/>
+                                    </g>
+                                    <g class="cone cone--2">
+                                        <path d="M272 160l9-26 9 26z" fill="#f28c28" stroke="#16425b" stroke-width="2.5" stroke-linejoin="round"/>
+                                        <path d="M276 148h10" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                                        <path d="M268 161h26" stroke="#16425b" stroke-width="3" stroke-linecap="round"/>
+                                    </g>
+                                    <circle cx="70" cy="214" r="4" fill="#e8483f"/>
+                                    <circle cx="250" cy="216" r="3.5" fill="#5b5fd6"/>
+                                </svg>
+                            </a>
+                            <h3>Sports Day</h3>
+                            <p class="album-blurb">Cup-stilt races, three-legged races and lots of cheering on the field.</p>
+                            <span class="album-count" data-album-count="album-sports-day">Photos</span>
+                            <a class="album-btn album-btn--sports-day" href="#album-sports-day">
+                                <svg class="album-btn-cones" viewBox="0 0 72 24" aria-hidden="true" focusable="false">
+                                    <g class="hop"><path d="M6 23l7-20 7 20z" fill="#f28c28" stroke="#16425b" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 14h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>
+                                    <g class="hop"><path d="M29 23l7-20 7 20z" fill="#f6c443" stroke="#16425b" stroke-width="2" stroke-linejoin="round"/><path d="M32.5 14h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>
+                                    <g class="hop"><path d="M52 23l7-20 7 20z" fill="#3fa34d" stroke="#16425b" stroke-width="2" stroke-linejoin="round"/><path d="M55.5 14h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>
+                                </svg>
+                                <svg class="album-btn-icon medal-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M8 2l4 8 4-8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="15.5" r="6.5" fill="currentColor"/>
+                                    <path d="M12 11.8l1.1 2.4 2.6.2-2 1.7.6 2.6-2.3-1.4-2.3 1.4.6-2.6-2-1.7 2.6-.2z" fill="#ffffff"/>
+                                </svg>
+                                <span>Ready, Set, Go!</span><span class="sr-only"> (opens the Sports Day album)</span>
                             </a>
                         </li>
                     </ul>
@@ -1051,24 +1109,6 @@
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="gallery-item" data-caption="Playdough Numbers" data-file="assets/images/gallery/educational-activities-12-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 62%" src="assets/images/gallery/educational-activities-12.webp" alt="A child shaping playdough numbers on a number mat, with classmates working behind." width="640" height="853" loading="lazy" decoding="async">
-                                    <span class="gallery-label">Playdough Numbers</span>
-                                </button>
-                            </li>
-                            <li>
-                                <button type="button" class="gallery-item" data-caption="Building with Blocks" data-file="assets/images/gallery/educational-activities-11-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 30%" src="assets/images/gallery/educational-activities-11.webp" alt="Two children building with wooden shape blocks and gears at a classroom table." width="640" height="853" loading="lazy" decoding="async">
-                                    <span class="gallery-label">Building with Blocks</span>
-                                </button>
-                            </li>
-                            <li>
-                                <button type="button" class="gallery-item" data-caption="Stacking &amp; Sorting" data-file="assets/images/gallery/educational-activities-09-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/educational-activities-09.webp" alt="A child proudly holding up a wooden stacking-ring toy in the classroom." width="800" height="600" loading="lazy" decoding="async">
-                                    <span class="gallery-label">Stacking &amp; Sorting</span>
-                                </button>
-                            </li>
-                            <li>
                                 <button type="button" class="gallery-item" data-caption="Hoop Hopping" data-file="assets/images/gallery/educational-activities-02-large.webp">
                                     <img class="gallery-photo" style="--pos:50% 30%" src="assets/images/gallery/educational-activities-02.webp" alt="Children hopping through a row of colourful hoops on the school lawn." width="800" height="600" loading="lazy" decoding="async">
                                     <span class="gallery-label">Hoop Hopping</span>
@@ -1087,9 +1127,39 @@
                                 </button>
                             </li>
                             <li>
+                                <button type="button" class="gallery-item" data-caption="Fruit Photo Frame" data-file="assets/images/gallery/educational-activities-13-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 40%" src="assets/images/gallery/educational-activities-13.webp" alt="A smiling girl posing inside a big &ldquo;Yummy Fruit&rdquo; photo frame decorated with cartoon fruit." width="640" height="855" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Fruit Photo Frame</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="gallery-item" data-caption="Water Play" data-file="assets/images/gallery/educational-activities-14-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 45%" src="assets/images/gallery/educational-activities-14.webp" alt="Children sitting around a red water tray full of coloured balls, splashing with their hands and feet." width="640" height="855" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Water Play</span>
+                                </button>
+                            </li>
+                            <li>
                                 <button type="button" class="gallery-item" data-caption="Outdoor Games" data-file="assets/images/gallery/educational-activities-03-large.webp">
                                     <img class="gallery-photo" style="--pos:50% 80%" src="assets/images/gallery/educational-activities-03.webp" alt="Children in navy school tracksuits running during an outdoor game under the trees." width="800" height="545" loading="lazy" decoding="async">
                                     <span class="gallery-label">Outdoor Games</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="gallery-item" data-caption="Stacking &amp; Sorting" data-file="assets/images/gallery/educational-activities-09-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/educational-activities-09.webp" alt="A child proudly holding up a wooden stacking-ring toy in the classroom." width="800" height="600" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Stacking &amp; Sorting</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="gallery-item" data-caption="Building with Blocks" data-file="assets/images/gallery/educational-activities-11-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 30%" src="assets/images/gallery/educational-activities-11.webp" alt="Two children building with wooden shape blocks and gears at a classroom table." width="640" height="853" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Building with Blocks</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="gallery-item" data-caption="Playdough Numbers" data-file="assets/images/gallery/educational-activities-12-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 62%" src="assets/images/gallery/educational-activities-12.webp" alt="A child shaping playdough numbers on a number mat, with classmates working behind." width="640" height="853" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Playdough Numbers</span>
                                 </button>
                             </li>
                         </ul>
@@ -1106,6 +1176,12 @@
                         <p class="swipe-hint" aria-hidden="true">Swipe to see more &rarr;</p>
                         <ul class="gallery-grid">
                             <li>
+                                <button type="button" class="gallery-item" data-caption="Our Pony" data-file="assets/images/gallery/petting-zoo-05-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/petting-zoo-05.webp" alt="A black-and-white pony standing in its stable." width="640" height="853" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Our Pony</span>
+                                </button>
+                            </li>
+                            <li>
                                 <button type="button" class="gallery-item" data-caption="Meeting the Pony" data-file="assets/images/gallery/petting-zoo-10-large.webp">
                                     <img class="gallery-photo" src="assets/images/gallery/petting-zoo-10.webp" alt="Children reaching over the fence to stroke a pony's nose." width="800" height="599" loading="lazy" decoding="async">
                                     <span class="gallery-label">Meeting the Pony</span>
@@ -1118,15 +1194,9 @@
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="gallery-item" data-caption="Our Pony" data-file="assets/images/gallery/petting-zoo-05-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/petting-zoo-05.webp" alt="A black-and-white pony standing in its stable." width="640" height="853" loading="lazy" decoding="async">
-                                    <span class="gallery-label">Our Pony</span>
-                                </button>
-                            </li>
-                            <li>
-                                <button type="button" class="gallery-item" data-caption="Feeding the Pony" data-file="assets/images/gallery/petting-zoo-14-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 25%" src="assets/images/gallery/petting-zoo-14.webp" alt="Children pouring feed into a pony's trough." width="640" height="776" loading="lazy" decoding="async">
-                                    <span class="gallery-label">Feeding the Pony</span>
+                                <button type="button" class="gallery-item" data-caption="Grooming the Pony" data-file="assets/images/gallery/petting-zoo-16-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 30%" src="assets/images/gallery/petting-zoo-16.webp" alt="A child brushing a pony while classmates and a teacher look on." width="640" height="853" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Grooming the Pony</span>
                                 </button>
                             </li>
                             <li>
@@ -1136,9 +1206,9 @@
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="gallery-item" data-caption="Grooming the Pony" data-file="assets/images/gallery/petting-zoo-16-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 30%" src="assets/images/gallery/petting-zoo-16.webp" alt="A child brushing a pony while classmates and a teacher look on." width="640" height="853" loading="lazy" decoding="async">
-                                    <span class="gallery-label">Grooming the Pony</span>
+                                <button type="button" class="gallery-item" data-caption="Feeding the Pony" data-file="assets/images/gallery/petting-zoo-14-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 25%" src="assets/images/gallery/petting-zoo-14.webp" alt="Children pouring feed into a pony's trough." width="640" height="776" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Feeding the Pony</span>
                                 </button>
                             </li>
                             <li>
@@ -1154,21 +1224,27 @@
                                 </button>
                             </li>
                             <li>
+                                <button type="button" class="gallery-item" data-caption="A New Foal" data-file="assets/images/gallery/petting-zoo-08-large.webp">
+                                    <img class="gallery-photo" src="assets/images/gallery/petting-zoo-08.webp" alt="A young brown foal standing in long grass." width="800" height="697" loading="lazy" decoding="async">
+                                    <span class="gallery-label">A New Foal</span>
+                                </button>
+                            </li>
+                            <li>
                                 <button type="button" class="gallery-item" data-caption="Our Goose" data-file="assets/images/gallery/petting-zoo-04-large.webp">
                                     <img class="gallery-photo" style="--pos:50% 55%" src="assets/images/gallery/petting-zoo-04.webp" alt="A white goose stretching its wings beside a small pond." width="640" height="800" loading="lazy" decoding="async">
                                     <span class="gallery-label">Our Goose</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="gallery-item" data-caption="A New Foal" data-file="assets/images/gallery/petting-zoo-08-large.webp">
-                                    <img class="gallery-photo" src="assets/images/gallery/petting-zoo-08.webp" alt="A young brown foal standing in long grass." width="800" height="697" loading="lazy" decoding="async">
-                                    <span class="gallery-label">A New Foal</span>
+                                <button type="button" class="gallery-item" data-caption="Our Little Foal" data-file="assets/images/gallery/petting-zoo-20-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/petting-zoo-20.webp" alt="A fluffy brown foal standing on the grass in front of a flowering bush." width="640" height="853" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Our Little Foal</span>
                                 </button>
                             </li>
                         </ul>
                     </section>
 
-                    <section class="album accent-violet" id="album-fun-days" data-gallery-group="fun-days" aria-labelledby="album-fun-days-title">
+                    <section class="album accent-blue" id="album-fun-days" data-gallery-group="fun-days" aria-labelledby="album-fun-days-title">
                         <div class="album-head">
                             <h3 id="album-fun-days-title" tabindex="-1">Fun Days <span class="album-count" data-album-count="album-fun-days">Photos</span></h3>
                             <a class="album-back" href="#gallery">
@@ -1185,27 +1261,21 @@
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="gallery-item" data-caption="Animal Mask Day" data-file="assets/images/gallery/fun-days-10-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 30%" src="assets/images/gallery/fun-days-10.webp" alt="A group of children wearing paper animal masks and holding party bags." width="800" height="656" loading="lazy" decoding="async">
-                                    <span class="gallery-label">Animal Mask Day</span>
-                                </button>
-                            </li>
-                            <li>
                                 <button type="button" class="gallery-item" data-caption="Wild Friends" data-file="assets/images/gallery/fun-days-11-large.webp">
                                     <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/fun-days-11.webp" alt="Four children in paper animal masks holding party bags beside a painted wall." width="800" height="600" loading="lazy" decoding="async">
                                     <span class="gallery-label">Wild Friends</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="gallery-item" data-caption="Decorating Cupcakes" data-file="assets/images/gallery/fun-days-08-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 45%" src="assets/images/gallery/fun-days-08.webp" alt="Three children in hair nets icing and decorating cupcakes." width="800" height="600" loading="lazy" decoding="async">
-                                    <span class="gallery-label">Decorating Cupcakes</span>
+                                <button type="button" class="gallery-item" data-caption="Animal Mask Day" data-file="assets/images/gallery/fun-days-10-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 30%" src="assets/images/gallery/fun-days-10.webp" alt="A group of children wearing paper animal masks and holding party bags." width="800" height="656" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Animal Mask Day</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" class="gallery-item" data-caption="Picnic Time" data-file="assets/images/gallery/fun-days-13-large.webp">
-                                    <img class="gallery-photo" style="--pos:50% 70%" src="assets/images/gallery/fun-days-13.webp" alt="Children smiling around a picnic table with snacks and drinks at the playground." width="800" height="600" loading="lazy" decoding="async">
-                                    <span class="gallery-label">Picnic Time</span>
+                                <button type="button" class="gallery-item" data-caption="Decorating Cupcakes" data-file="assets/images/gallery/fun-days-08-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 45%" src="assets/images/gallery/fun-days-08.webp" alt="Three children in hair nets icing and decorating cupcakes." width="800" height="600" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Decorating Cupcakes</span>
                                 </button>
                             </li>
                             <li>
@@ -1221,15 +1291,99 @@
                                 </button>
                             </li>
                             <li>
+                                <button type="button" class="gallery-item" data-caption="Picnic Time" data-file="assets/images/gallery/fun-days-13-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 70%" src="assets/images/gallery/fun-days-13.webp" alt="Children smiling around a picnic table with snacks and drinks at the playground." width="800" height="600" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Picnic Time</span>
+                                </button>
+                            </li>
+                            <li>
                                 <button type="button" class="gallery-item" data-caption="Snack Table" data-file="assets/images/gallery/fun-days-05-large.webp">
                                     <img class="gallery-photo" style="--pos:50% 40%" src="assets/images/gallery/fun-days-05.webp" alt="A party table with popcorn, crackers, wafers and sweets." width="640" height="853" loading="lazy" decoding="async">
                                     <span class="gallery-label">Snack Table</span>
                                 </button>
                             </li>
                             <li>
+                                <button type="button" class="gallery-item" data-caption="Fruit Platters" data-file="assets/images/gallery/fun-days-14-large.webp">
+                                    <img class="gallery-photo" src="assets/images/gallery/fun-days-14.webp" alt="Three big platters of cut fruit: watermelon, papaya, oranges, grapes, bananas, pears and kiwi." width="800" height="396" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Fruit Platters</span>
+                                </button>
+                            </li>
+                            <li>
                                 <button type="button" class="gallery-item" data-caption="Fresh Fruit Platter" data-file="assets/images/gallery/fun-days-06-large.webp">
                                     <img class="gallery-photo" src="assets/images/gallery/fun-days-06.webp" alt="A round platter of sliced fresh fruit." width="640" height="641" loading="lazy" decoding="async">
                                     <span class="gallery-label">Fresh Fruit Platter</span>
+                                </button>
+                            </li>
+                        </ul>
+                    </section>
+                    <section class="album accent-violet" id="album-sports-day" data-gallery-group="sports-day" aria-labelledby="album-sports-day-title">
+                        <div class="album-head">
+                            <h3 id="album-sports-day-title" tabindex="-1">Sports Day <span class="album-count" data-album-count="album-sports-day">Photos</span></h3>
+                            <a class="album-back" href="#gallery">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                All albums
+                            </a>
+                        </div>
+                        <p class="swipe-hint" aria-hidden="true">Swipe to see more &rarr;</p>
+                        <ul class="gallery-grid">
+                            <li>
+                                <button type="button" class="gallery-item" data-caption="Chasing Bubbles" data-file="assets/images/gallery/sports-day-01-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/sports-day-01.webp" alt="A boy in a red football kit and a girl in pink leaping up to catch bubbles on the field." width="640" height="853" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Chasing Bubbles</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="gallery-item" data-caption="Bubble Fun" data-file="assets/images/gallery/sports-day-02-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 60%" src="assets/images/gallery/sports-day-02.webp" alt="Children reaching up to pop bubbles under the big shady trees in the playground." width="640" height="853" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Bubble Fun</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="gallery-item" data-caption="Waiting Their Turn" data-file="assets/images/gallery/sports-day-04-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 45%" src="assets/images/gallery/sports-day-04.webp" alt="Children lined up for the cup-stilt race while a teacher helps a girl balance." width="640" height="853" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Waiting Their Turn</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="gallery-item" data-caption="Cup Stilts" data-file="assets/images/gallery/sports-day-03-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 65%" src="assets/images/gallery/sports-day-03.webp" alt="Two girls walking across the grass on cup stilts." width="640" height="853" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Cup Stilts</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="gallery-item" data-caption="At the Climbing Frame" data-file="assets/images/gallery/sports-day-05-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 45%" src="assets/images/gallery/sports-day-05.webp" alt="A girl in a blue sports kit watching a boy climb the yellow ladder of the wooden climbing frame." width="640" height="853" loading="lazy" decoding="async">
+                                    <span class="gallery-label">At the Climbing Frame</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="gallery-item" data-caption="Water Challenge" data-file="assets/images/gallery/sports-day-06-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 40%" src="assets/images/gallery/sports-day-06.webp" alt="A boy in a blue cap pouring a cup of water into a bucket on a table." width="640" height="939" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Water Challenge</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="gallery-item" data-caption="Taking a Break" data-file="assets/images/gallery/sports-day-10-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 60%" src="assets/images/gallery/sports-day-10.webp" alt="Children resting on the painted tyres at the edge of the field." width="640" height="853" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Taking a Break</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="gallery-item" data-caption="Three-Legged Race" data-file="assets/images/gallery/sports-day-07-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/sports-day-07.webp" alt="Two boys with their arms around each other in the three-legged race." width="640" height="853" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Three-Legged Race</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="gallery-item" data-caption="Three-Legged Pair" data-file="assets/images/gallery/sports-day-08-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/sports-day-08.webp" alt="Two little girls holding hands, their legs strapped together for the three-legged race." width="640" height="853" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Three-Legged Pair</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="gallery-item" data-caption="Ball Balance" data-file="assets/images/gallery/sports-day-09-large.webp">
+                                    <img class="gallery-photo" style="--pos:50% 35%" src="assets/images/gallery/sports-day-09.webp" alt="A boy in red balancing a green ball as he walks past an orange cone." width="640" height="853" loading="lazy" decoding="async">
+                                    <span class="gallery-label">Ball Balance</span>
                                 </button>
                             </li>
                         </ul>
@@ -1568,7 +1722,8 @@
                     <a class="album-tab accent-orange" href="#album-okatana">Okatana Campus</a>
                     <a class="album-tab accent-yellow" href="#album-educational-activities">Educational Activities</a>
                     <a class="album-tab accent-green" href="#album-petting-zoo">Petting Zoo</a>
-                    <a class="album-tab accent-violet" href="#album-fun-days">Fun Days</a>
+                    <a class="album-tab accent-blue" href="#album-fun-days">Fun Days</a>
+                    <a class="album-tab accent-violet" href="#album-sports-day">Sports Day</a>
                 </nav>
                 <button type="button" class="album-modal-close" data-album-close aria-label="Close album">
                     <svg viewBox="0 0 24 24" fill="none" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>

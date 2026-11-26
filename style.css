@@ -784,13 +784,15 @@ img, .gallery-item, .lightbox-visual {
 }
 
 /* ---------- Gallery: preview mosaic ---------- */
+/* Six highlights: a tall picture at each end, four small ones between */
 .gallery-preview {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
     grid-template-rows: repeat(2, clamp(130px, 15vw, 185px));
     gap: var(--space-2);
 }
 .gallery-preview > li:first-child { grid-row: span 2; }
+.gallery-preview > li:last-child { grid-column: 4; grid-row: 1 / span 2; }
 .gallery-preview .gallery-item { aspect-ratio: auto; height: 100%; border: 3px solid var(--accent); }
 .gallery-note {
     display: inline-flex;
@@ -815,7 +817,7 @@ img, .gallery-item, .lightbox-visual {
     text-align: center;
     font-size: 1.35rem;
 }
-/* Five albums: three then two (centred) on wide screens, two per row below 1100px,
+/* Six albums: three per row on wide screens, two per row below 1100px,
    one column on phones. --cols sets how many share a row. */
 .album-picker {
     --cols: 3;
@@ -1021,6 +1023,32 @@ img, .gallery-item, .lightbox-visual {
     70% { opacity: 1; }
     100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(200deg) scale(1); }
 }
+
+/* Sports Day: three race cones on the top edge that hop in turn, a medal that swings,
+   and in the picture the finish tape stretches, the medal swings and the cones hop */
+.album-btn-cones {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% - 3px);
+    width: 72px;
+    height: 24px;
+    transform: translateX(-50%);
+}
+.album-btn-cones .hop { transition: transform 0.3s ease; }
+.album-btn-cones .hop:nth-child(2) { transition-delay: 0.08s; }
+.album-btn-cones .hop:nth-child(3) { transition-delay: 0.16s; }
+.album-card--sports-day:hover .album-btn-cones .hop,
+.album-card--sports-day:focus-within .album-btn-cones .hop { transform: translateY(-4px); }
+.album-btn--sports-day .medal-icon { transform-origin: center top; transition: transform 0.35s ease; }
+.album-card--sports-day:hover .medal-icon,
+.album-card--sports-day:focus-within .medal-icon { transform: rotate(-12deg); }
+.album-art .medal, .album-art .cone, .album-art .tape { transform-box: fill-box; transition: transform 0.4s ease; }
+.album-art .medal { transform-origin: center top; }
+.album-art .tape { transform-origin: center top; }
+.album-art .cone--2 { transition-delay: 0.1s; }
+.album-card:hover .medal, .album-card:focus-within .medal { transform: rotate(10deg); }
+.album-card:hover .cone, .album-card:focus-within .cone { transform: translateY(-7px); }
+.album-card:hover .tape, .album-card:focus-within .tape { transform: scaleY(1.6); }
 
 /* ---------- Gallery: albums ----------
    Without JS the albums render inline under the cards; script.js moves them
@@ -2034,10 +2062,9 @@ img, .gallery-item, .lightbox-visual {
     .more-modal { padding: 0.75rem; }
     .more-modal .more-panel { height: auto; max-height: calc(100vh - 1.5rem); max-height: calc(100dvh - 1.5rem); border-radius: var(--radius-lg); }
     .album-head-art { width: 64px; }
-    /* The five album tabs sit on two rows (three, then two) so none hide off-screen */
+    /* The six album tabs sit on two rows of three so none hide off-screen */
     .album-tabs { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.35rem; }
     .album-tabs .album-tab { grid-column: span 2; }
-    .album-tabs .album-tab:nth-child(n+4) { grid-column: span 3; }
     .album-tab { justify-content: center; min-height: 40px; padding: 0.3rem 0.35rem; font-size: 0.84rem; line-height: 1.15; text-align: center; white-space: normal; }
     .album-tab::before { display: none; }
 
