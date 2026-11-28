@@ -8,7 +8,9 @@
     "dev": "npx live-server --port=3000",
     "images": "node make-images.js",
     "build": "node build-upload.js",
-    "lint": "npx eslint script.js"
+    "lint": "npx eslint script.js",
+    "add-poster": "node add-poster.js",
+    "notices": "node build-notices.js"
   },
   "keywords": [
     "school",
