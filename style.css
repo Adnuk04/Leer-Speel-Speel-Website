@@ -1735,6 +1735,127 @@ img, .gallery-item, .lightbox-visual {
 }
 
 /* ==========================================================================
+   Notice Board (/notices) and the home page notice strip
+   The page is a calm, neutral frame so any poster design fits; it never takes
+   on a season's colours. build-notices.js writes the notices in; notice-dates.js
+   hides the ones outside their dates before the first paint.
+   ========================================================================== */
+/* Not current on the day the page was built (only matters without JavaScript) */
+.notice-off { display: none; }
+
+/* "Notices": first in the nav, plain navy (outside the rainbow order on purpose) */
+.nav-notices { --accent: var(--color-blue); --accent-ink: var(--color-blue); --accent-pale: var(--color-bg-alt); }
+.nav-notices a { color: var(--color-blue); }
+
+/* Home page: slim strip under the header while a pinned notice is current */
+.notice-strip {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+.notice-strip-link {
+    display: block;
+    padding: 0.75rem 0;
+    font-size: 0.93rem;
+    line-height: 1.45;
+    color: var(--color-text);
+    text-align: center;
+}
+.notice-strip-label { font-weight: 800; color: var(--color-blue); }
+.notice-strip-more {
+    font-weight: 800;
+    color: var(--color-green-cta);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
+.notice-strip-link:hover .notice-strip-more { color: var(--color-green-cta-dark); }
+
+/* The page */
+.notices-section { padding-block: var(--space-4) var(--space-6); min-height: 60vh; }
+.notices-section::after { display: none; } /* no wavy edge into the header */
+.notices-section > .container { content-visibility: visible; }
+.notices-heading { margin-bottom: var(--space-4); }
+.notices-heading h1 { font-size: clamp(2rem, 4vw, 2.7rem); margin-bottom: var(--space-1); }
+.notices-heading h1::after {
+    content: '';
+    display: block;
+    width: 116px;
+    height: 12px;
+    margin: 0.45rem auto 0;
+    background: var(--color-blue);
+    -webkit-mask: var(--crayon-underline) no-repeat center / 100% 100%;
+    mask: var(--crayon-underline) no-repeat center / 100% 100%;
+}
+
+/* One poster + its text version per notice, stacked down the page (no carousel) */
+.notice-list { display: grid; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
+.notice {
+    display: grid;
+    gap: var(--space-3);
+    width: 100%;
+    margin-inline: auto;
+}
+/* The poster follows its own shape (--pw / --ph from notices.json) and is never shown
+   wider than the file really is, never cropped */
+.notice-poster-wrap {
+    width: 100%;
+    max-width: calc(var(--pw) * 1px);
+    margin-inline: auto;
+}
+.gallery-item.notice-poster {
+    aspect-ratio: var(--pw) / var(--ph);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    cursor: zoom-in;
+}
+.notice-poster img { width: 100%; height: 100%; object-fit: contain; }
+.notice-hint {
+    margin: var(--space-1) 0 0;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+.notice-text { max-width: 60ch; }
+.notice-text h2 { font-size: clamp(1.35rem, 2.4vw, 1.85rem); margin-bottom: var(--space-1); }
+.notice-meta { font-size: 0.9rem; font-weight: 700; }
+.notice-message { color: var(--color-text); font-size: 1.05rem; }
+.notice-link a,
+.notice-ask a {
+    font-weight: 800;
+    color: var(--color-green-cta);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.notice-link a:hover, .notice-ask a:hover { color: var(--color-green-cta-dark); }
+.notice-empty { text-align: center; }
+.notice-empty p:first-child { font-family: var(--font-heading); font-weight: 700; font-size: 1.25rem; color: var(--color-blue); }
+
+/* Tablet: poster centred, at most 520px, text underneath at the same width */
+@media (min-width: 768px) {
+    .notice { max-width: 520px; }
+    .notice-list { gap: var(--space-6); }
+    .notice-hint { display: none; }
+}
+/* Laptop and up: poster left, text right. The poster's height is capped so the whole
+   of it fits on screen; its width follows from its own shape. */
+@media (min-width: 1024px) {
+    .notice {
+        max-width: none;
+        grid-template-columns: auto minmax(0, 54ch);
+        justify-content: center;
+        align-items: center;
+        column-gap: var(--space-5);
+    }
+    .notice-poster-wrap {
+        width: min(calc(var(--pw) * 1px), calc(min(80vh, 720px) * var(--pw) / var(--ph)));
+    }
+}
+
+/* Lightbox showing a poster: taller, white behind it, and pinch-zoom allowed on phones */
+.lightbox--poster .lightbox-visual { background: var(--color-surface); touch-action: auto; }
+.lightbox--poster .lightbox-visual img { max-height: calc(100vh - 190px); max-height: calc(100dvh - 190px); }
+
+/* ==========================================================================
    Bigger tap areas
    Small links and buttons get an invisible ::before that reaches towards 44px
    tall, so they are easier to hit with a thumb. Nothing looks different. Each
@@ -1762,6 +1883,12 @@ img, .gallery-item, .lightbox-visual {
 .footer-social-links a { --tap-y: 3px; }                    /* 25 -> 31 (gap 6px) */
 .footer-contact a { --tap-y: 4px; }                         /* phone 20 -> 28, WhatsApp 41 -> 49 (gap 8px) */
 .footer-locations a, .footer-banking a { --tap-y: 12px; }   /* 20 -> 44 (gap 37px) */
+.notice-link a, .notice-ask a { position: relative; --tap-y: 8px; } /* 26 -> 42 (gap 16px) */
+.notice-link a::before, .notice-ask a::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--tap-y)) 0;
+}
 
 /* ==========================================================================
    Motion
@@ -1867,9 +1994,9 @@ img, .gallery-item, .lightbox-visual {
 @media (max-width: 1240px) {
     /* Less side margin: shrink the doodles so they stay inside the padding bands */
     .doodle-layer { --doodle-scale: 0.82; }
-    /* Seven nav links: close them up a little so the full nav still fits */
+    /* Eight nav links: close them up a little so the full nav still fits down to 1081px */
     .primary-nav { gap: var(--space-3); }
-    .primary-nav-list { gap: var(--space-2); }
+    .primary-nav-list { gap: 0.75rem; }
 }
 
 @media (max-width: 1100px) {
@@ -1997,7 +2124,8 @@ img, .gallery-item, .lightbox-visual {
     .primary-nav.is-open .primary-nav-list li:nth-child(5) { animation-delay: 0.16s; }
     .primary-nav.is-open .primary-nav-list li:nth-child(6) { animation-delay: 0.2s; }
     .primary-nav.is-open .primary-nav-list li:nth-child(7) { animation-delay: 0.24s; }
-    .primary-nav.is-open .nav-cta { animation-delay: 0.28s; }
+    .primary-nav.is-open .primary-nav-list li:nth-child(8) { animation-delay: 0.28s; }
+    .primary-nav.is-open .nav-cta { animation-delay: 0.32s; }
 }
 
 @media (max-width: 620px) {

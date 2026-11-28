@@ -71,7 +71,8 @@
        y=0 once stuck — the browser's native #top anchor jump sees it as
        "already in view" and does nothing. Scroll explicitly instead. */
     var wordmark = document.querySelector('.wordmark');
-    if (wordmark) {
+    // Only on the home page: on /notices the logo is a normal link back home
+    if (wordmark && wordmark.getAttribute('href') === '#top') {
         wordmark.addEventListener('click', function (event) {
             event.preventDefault();
             var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -337,8 +338,12 @@
             return;
         }
         var ratio = w / h;
-        var largeWidth = h > w ? 1000 * ratio : 1000;
-        var width = Math.min(largeWidth, lightboxVisual.clientWidth, window.innerHeight * 0.7 * ratio);
+        var isPoster = item.hasAttribute('data-poster');
+        // Notice posters: shown up to their own full width and as tall as the screen allows
+        // (style.css keeps the same limits); photos: the large copy, 70% of the screen height
+        var largeWidth = isPoster ? w : (h > w ? 1000 * ratio : 1000);
+        var maxHeight = isPoster ? window.innerHeight - 190 : window.innerHeight * 0.7;
+        var width = Math.min(largeWidth, lightboxVisual.clientWidth, maxHeight * ratio);
         lightboxImage.style.width = Math.round(width) + 'px';
         lightboxImage.style.height = Math.round(width / ratio) + 'px';
     }
@@ -407,6 +412,7 @@
         var group = trigger.closest('[data-gallery-group]') || document;
         activeItems = Array.prototype.slice.call(group.querySelectorAll('.gallery-item'));
         lastFocusedTrigger = trigger;
+        lightbox.classList.toggle('lightbox--poster', trigger.hasAttribute('data-poster'));
 
         var isSingle = activeItems.length < 2;
         if (lightboxPrev) lightboxPrev.hidden = isSingle;

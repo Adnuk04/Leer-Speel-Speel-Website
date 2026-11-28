@@ -43,6 +43,10 @@
     <link rel="preload" as="image" type="image/avif" imagesrcset="assets/images/gallery/fun-days-01-480.avif 480w, assets/images/gallery/fun-days-01.avif 720w, assets/images/gallery/fun-days-01-large.avif 1000w" imagesizes="(max-width: 900px) min(92vw, 480px), 520px" fetchpriority="high">
 
     <link rel="stylesheet" href="style.css">
+    <!-- notice-dates:start -->
+    <meta name="lss-notices" content='[{"id":"2026-12-christmas-out-of-office","from":"2026-12-10","until":"2027-01-07","pinned":1},{"id":"2026-11-registration-2027","from":"2026-11-28","until":"2026-12-09","pinned":1}]'>
+    <script src="notice-dates.js"></script>
+    <!-- notice-dates:end -->
 
     <!-- Structured data for Google: the school, plus one Preschool/ChildCare entry per campus.
          Facts come from the parent guides (hours 07:00-17:00; Monday to Friday is assumed,
@@ -143,6 +147,7 @@
     </script>
 </head>
 <body>
+    <!-- shared:top:start (copied into notices.html by build-notices.js: edit it here) -->
     <!-- Shared icon: referenced by every WhatsApp button with <use href="#icon-whatsapp"> -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <symbol id="icon-whatsapp" viewBox="0 0 24 24">
@@ -170,6 +175,7 @@
 
             <nav class="primary-nav" id="primaryNav" aria-label="Primary">
                 <ul class="primary-nav-list">
+                    <li class="nav-notices"><a href="/notices">Notices</a></li>
                     <li class="accent-red"><a href="#about">About</a></li>
                     <li class="accent-pink"><a href="#founder">Our Founder</a></li>
                     <li class="accent-orange"><a href="#offer">What We Offer</a></li>
@@ -182,8 +188,23 @@
             </nav>
         </div>
     </header>
+    <!-- shared:top:end -->
 
     <main id="main">
+        <!-- NOTICE STRIP: written by build-notices.js from assets/data/notices.json (do not edit by hand) -->
+        <!-- notice-strip:start -->
+        <div class="notice-strip notice-off" data-notice-strip="2026-12-christmas-out-of-office">
+            <div class="container">
+                <a class="notice-strip-link" href="/notices"><span class="notice-strip-label">Notice:</span> We are out of office from 10 Dec to 7 Jan. Merry Christmas! <span class="notice-strip-more">See notice<span aria-hidden="true">&nbsp;&rarr;</span></span></a>
+            </div>
+        </div>
+        <div class="notice-strip" data-notice-strip="2026-11-registration-2027">
+            <div class="container">
+                <a class="notice-strip-link" href="/notices"><span class="notice-strip-label">Notice:</span> 2027 registrations are open. Register before 9 Dec to keep 2026 fees. <span class="notice-strip-more">See notice<span aria-hidden="true">&nbsp;&rarr;</span></span></a>
+            </div>
+        </div>
+        <!-- notice-strip:end -->
+
         <!-- HERO -->
         <section class="hero" aria-labelledby="hero-heading">
             <!-- Crayon doodles: decorative, behind the content. Each one is placed with
@@ -1631,6 +1652,7 @@
         </section>
     </main>
 
+    <!-- shared:bottom:start (copied into notices.html by build-notices.js: edit it here) -->
     <footer class="site-footer">
         <div class="container footer-inner">
             <div class="footer-brand">
@@ -1714,6 +1736,7 @@
 
     <!-- Tells screen-reader users when a Copy button has copied the email address -->
     <p class="sr-only" id="copyStatus" role="status" aria-live="polite"></p>
+    <!-- shared:bottom:end -->
 
     <!-- ALBUM POP-UP (filled by script.js with the .album sections from #gallery) -->
     <div class="album-modal" id="albumModal" hidden>
@@ -1747,6 +1770,7 @@
         </div>
     </div>
 
+    <!-- shared:lightbox:start -->
     <!-- LIGHTBOX -->
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
         <div class="lightbox-backdrop" data-close></div>
@@ -1771,6 +1795,8 @@
             </div>
         </div>
     </div>
+
+    <!-- shared:lightbox:end -->
 
     <script src="script.js" defer></script>
 </body>

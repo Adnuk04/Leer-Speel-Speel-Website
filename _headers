@@ -19,10 +19,15 @@
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-# The HTML links these as style.css?v=<hash> (build-upload.js), so a new version is a new address
+# The HTML links these as style.css?v=<hash> (build-upload.js), so a new version is a new address.
+# Notice posters (assets/images/notices/) fall under /assets/images/* above: every poster gets its
+# own new filename (add-poster.js refuses to reuse one). The notices themselves live in the HTML,
+# which keeps the default max-age=0, so a new or changed notice shows on the next visit.
 /style.css
   Cache-Control: public, max-age=31536000, immutable
 /script.js
+  Cache-Control: public, max-age=31536000, immutable
+/notice-dates.js
   Cache-Control: public, max-age=31536000, immutable
 
 # The school's PDFs: kept for a day, so a replaced form shows up by the next day
