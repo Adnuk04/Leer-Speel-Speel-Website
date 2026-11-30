@@ -4,9 +4,10 @@ The Notice Board lives at **https://leerspeelspeel.com/notices**. Each notice is
 
 How it works, in short:
 
-- `npm run notices` writes the notices from `notices.json` into `notices.html` (the page) and `index.html` (the slim strip under the header on the home page).
+- `npm run notices` writes the notices from `notices.json` into `notices.html` (the page) and `index.html` (the slim strip under the header, and the "Notice Board" section after About Us on the home page).
 - Every notice that hasn't ended yet goes into the page, **including ones that start later**. The visitor's browser checks today's date (Namibia time) and only shows notices whose `showFrom` to `showUntil` includes today. A scheduled notice therefore appears by itself on its start date, and an ended one disappears by itself, with no deploy.
-- The home page strip shows the first **pinned** notice that is showing today. No pinned notice means no strip.
+- The home page strip shows the first **pinned** notice that is showing today. No pinned notice means no strip. Its "See notice" link jumps to the home page's Notice Board section.
+- The home page's Notice Board section (`#notices`, between About Us and Meet Our Founder) shows the same notices as the page, with the same dates. The Notices menu item jumps to it while a notice is showing, and opens `/notices` when none is.
 - `npm run build` (before every deploy) does all of this again by itself, always **without** demo posters.
 
 ---
@@ -100,7 +101,7 @@ To change only the text: edit the entry, then `npm run notices` and deploy.
 - **It has ended:** nothing to do. It disappears by itself the day after `showUntil`. Now and then, delete old entries from `notices.json` (and their `.webp` files) to keep the file short.
 - **Take it down early:** set `showUntil` to yesterday, or delete the entry. Then `npm run notices`, commit and deploy.
 
-When no notice is showing, the page says "No notices right now. Check back soon." and the home page strip is hidden.
+When no notice is showing, the page says "No notices right now. Check back soon." and the home page strip and Notice Board section are hidden (no empty gap).
 
 ---
 
@@ -116,7 +117,7 @@ Only when Sean says so. Same as for every change:
 1. `npm run build` (writes the notices fresh into `../LSS-cloudflare-upload`, real ones only, and prints which notices went in).
 2. Set `lastmod` for `/notices` in `sitemap.xml` to today, then run `npm run build` again.
 3. From an empty temporary folder: `npx wrangler deploy --config "<project>/wrangler.jsonc"` (a `--dry-run` first is cheap).
-4. Check https://leerspeelspeel.com/notices on a phone and a laptop, and the strip on the home page.
+4. Check https://leerspeelspeel.com/notices on a phone and a laptop, and the strip and Notice Board section on the home page.
 
 ---
 

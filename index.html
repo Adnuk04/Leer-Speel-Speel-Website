@@ -175,7 +175,7 @@
 
             <nav class="primary-nav" id="primaryNav" aria-label="Primary">
                 <ul class="primary-nav-list">
-                    <li class="nav-notices"><a href="/notices">Notices</a></li>
+                    <li class="nav-notices"><a href="#notices" data-notices-link>Notices</a></li>
                     <li class="accent-red"><a href="#about">About</a></li>
                     <li class="accent-pink"><a href="#founder">Our Founder</a></li>
                     <li class="accent-orange"><a href="#offer">What We Offer</a></li>
@@ -195,12 +195,12 @@
         <!-- notice-strip:start -->
         <div class="notice-strip notice-off" data-notice-strip="2026-12-christmas-out-of-office">
             <div class="container">
-                <a class="notice-strip-link" href="/notices"><span class="notice-strip-label">Notice:</span> We are out of office from 10 Dec to 7 Jan. Merry Christmas! <span class="notice-strip-more">See notice<span aria-hidden="true">&nbsp;&rarr;</span></span></a>
+                <a class="notice-strip-link" href="#notices"><span class="notice-strip-label">Notice:</span> We are out of office from 10 Dec to 7 Jan. Merry Christmas! <span class="notice-strip-more">See notice<span aria-hidden="true">&nbsp;&rarr;</span></span></a>
             </div>
         </div>
         <div class="notice-strip" data-notice-strip="2026-11-registration-2027">
             <div class="container">
-                <a class="notice-strip-link" href="/notices"><span class="notice-strip-label">Notice:</span> 2027 registrations are open. Register before 9 Dec to keep 2026 fees. <span class="notice-strip-more">See notice<span aria-hidden="true">&nbsp;&rarr;</span></span></a>
+                <a class="notice-strip-link" href="#notices"><span class="notice-strip-label">Notice:</span> 2027 registrations are open. Register before 9 Dec to keep 2026 fees. <span class="notice-strip-more">See notice<span aria-hidden="true">&nbsp;&rarr;</span></span></a>
             </div>
         </div>
         <!-- notice-strip:end -->
@@ -306,6 +306,60 @@
                     <p>We teach in both English and Afrikaans, so children grow up comfortable moving between languages from an early age. Our team works to hold every family in Ongwediva and Okatana to a high standard of care and education &mdash; a place where little ones are safe, well fed, and genuinely known by the people looking after them.</p>
                     <p>With one campus in Ongwediva and one in Okatana, both a short drive from Oshakati, we are a daycare and preschool close to home for families across the Oshana region.</p>
                 </div>
+            </div>
+        </section>
+
+        <!-- NOTICE BOARD
+             The same notices as /notices, written in by build-notices.js from
+             assets/data/notices.json (do not edit the list by hand; see NOTICES-HOW-TO.md).
+             notice-dates.js hides this whole section before the first paint on days when no
+             notice is current. Neutral like /notices, outside the rainbow order. -->
+        <section id="notices" class="section section-alt notices-home" data-notice-section aria-labelledby="notices-home-heading">
+            <div class="container">
+                <div class="section-heading section-heading-center">
+                    <h2 id="notices-home-heading">Notice Board</h2>
+                    <p class="section-intro">Important dates and updates for our parents.</p>
+                </div>
+                <ol class="notice-list">
+                <!-- notices:home:start -->
+                <li class="notice-item notice-off" data-notice="2026-12-christmas-out-of-office" id="2026-12-christmas-out-of-office">
+                    <article class="notice" style="--pw:971;--ph:1280" aria-labelledby="2026-12-christmas-out-of-office-title">
+                        <div class="notice-poster-wrap" data-gallery-group>
+                            <button type="button" class="gallery-item notice-poster" data-poster data-caption="Merry Christmas! We are out of office from 10 December to 7 January" data-file="/assets/images/notices/notice-2026-12-christmas-out-of-office.webp">
+                                <span class="sr-only">Enlarge the poster: </span>
+                                <img src="/assets/images/notices/notice-2026-12-christmas-out-of-office-540.webp" srcset="/assets/images/notices/notice-2026-12-christmas-out-of-office-540.webp 540w, /assets/images/notices/notice-2026-12-christmas-out-of-office.webp 971w" sizes="(min-width: 1024px) 580px, (min-width: 768px) 520px, calc(100vw - 48px)" width="971" height="1280" alt="Merry Christmas! We are out of office from 10 December to 7 January. Registration details and registration forms can be downloaded from our website under Downloads. Please feel free to still send us your completed registration forms or details via email or WhatsApp. No response? Don't worry, we may be out of service during this time. We will get back to you as soon as possible." loading="lazy" decoding="async">
+                            </button>
+                            <p class="notice-hint" aria-hidden="true">Tap to enlarge</p>
+                        </div>
+                        <div class="notice-text">
+                            <h3 id="2026-12-christmas-out-of-office-title">Merry Christmas! We are out of office from 10 December to 7 January</h3>
+                            <p class="notice-meta"><time datetime="2026-12-10">Posted 10 Dec 2026</time></p>
+                            <p class="notice-message">Registration details and registration forms can be downloaded from our website under Downloads. Please feel free to still send us your completed registration forms or details via email or WhatsApp. No response? Don't worry, we may be out of service during this time. We will get back to you as soon as possible.</p>
+                            <p class="notice-link"><a href="#downloads">Go to Downloads</a></p>
+                            <p class="notice-ask">Questions? <a data-whatsapp href="https://wa.me/264812156444?text=Hi%20Leer%20Speel-Speel%2C%20I%27d%20like%20to%20ask%20about%20enrolment" target="_blank" rel="noopener noreferrer">WhatsApp us<span class="sr-only"> (opens in a new tab)</span></a></p>
+                        </div>
+                    </article>
+                </li>
+                <li class="notice-item" data-notice="2026-11-registration-2027" id="2026-11-registration-2027">
+                    <article class="notice" style="--pw:819;--ph:1080" aria-labelledby="2026-11-registration-2027-title">
+                        <div class="notice-poster-wrap" data-gallery-group>
+                            <button type="button" class="gallery-item notice-poster" data-poster data-caption="2027 New Registrations: register early and save" data-file="/assets/images/notices/notice-2026-11-registration-2027.webp">
+                                <span class="sr-only">Enlarge the poster: </span>
+                                <img src="/assets/images/notices/notice-2026-11-registration-2027-540.webp" srcset="/assets/images/notices/notice-2026-11-registration-2027-540.webp 540w, /assets/images/notices/notice-2026-11-registration-2027.webp 819w" sizes="(min-width: 1024px) 580px, (min-width: 768px) 520px, calc(100vw - 48px)" width="819" height="1080" alt="2027 New Registrations: register early and save. Keep the 2026 school fee rates for the entire 2027 school year. To qualify, complete your registration and pay the registration fee and January 2027 school fees before 9 December 2026. Please note: those registering in 2027 will be subject to the increased 2027 school fees." loading="lazy" decoding="async">
+                            </button>
+                            <p class="notice-hint" aria-hidden="true">Tap to enlarge</p>
+                        </div>
+                        <div class="notice-text">
+                            <h3 id="2026-11-registration-2027-title">2027 New Registrations: register early and save</h3>
+                            <p class="notice-meta"><time datetime="2026-11-28">Posted 28 Nov 2026</time></p>
+                            <p class="notice-message">Keep the 2026 school fee rates for the entire 2027 school year. To qualify, complete your registration and pay the registration fee and January 2027 school fees before 9 December 2026. Please note: those registering in 2027 will be subject to the increased 2027 school fees.</p>
+                            <p class="notice-link"><a href="/assets/documents/registration-form.pdf" target="_blank" rel="noopener noreferrer">Download the registration form<span class="sr-only"> (opens in a new tab)</span></a></p>
+                            <p class="notice-ask">Questions? <a data-whatsapp href="https://wa.me/264812156444?text=Hi%20Leer%20Speel-Speel%2C%20I%27d%20like%20to%20ask%20about%20enrolment" target="_blank" rel="noopener noreferrer">WhatsApp us<span class="sr-only"> (opens in a new tab)</span></a></p>
+                        </div>
+                    </article>
+                </li>
+                <!-- notices:home:end -->
+                </ol>
             </div>
         </section>
 

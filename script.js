@@ -55,6 +55,19 @@
        link needs the real heights, so the first in-page link click (or arriving
        with a #section in the address) switches the skipping off for good. */
     var root = document.documentElement;
+
+    /* ---------- Notices menu item ----------
+       notice-dates.js marks <html data-notices="on|off"> from today's date. While a
+       notice is current the item jumps to the home page's Notice Board section;
+       otherwise it opens /notices (which shows "No notices right now"). Runs before
+       the jump and scroll-spy blocks below, which read the links' hrefs. */
+    var noticesLink = document.querySelector('a[data-notices-link]');
+    var noticesState = root.getAttribute('data-notices');
+    if (noticesLink && noticesState) {
+        var onHome = !!document.getElementById('notices');
+        noticesLink.setAttribute('href', noticesState === 'on' ? (onHome ? '#notices' : '/#notices') : '/notices');
+    }
+
     var useRealHeights = function () { root.classList.add('cv-off'); };
     document.addEventListener('click', function (event) {
         var link = event.target.closest && event.target.closest('a[href^="#"]');

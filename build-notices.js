@@ -11,7 +11,10 @@
 //   dates in the visitor's browser (Namibia time), so a scheduled notice appears by
 //   itself on its start date and an ended one disappears, without a deploy.
 // - index.html: writes the slim strip under the header for each pinned notice (only the
-//   first one active today is shown).
+//   first one active today is shown; its link jumps to the section below), and the same
+//   notices as /notices into the "Notice Board" section (#notices, after About). That
+//   section is hidden as a whole on days with no current notice, and the Notices menu
+//   item then goes to /notices instead of #notices.
 // - Copies the header, footer, quick-contact bar and lightbox from index.html into
 //   notices.html (links such as #about become /#about), so they are only ever edited in
 //   index.html. build-upload.js runs all of this again for every deploy, without demos.
@@ -104,17 +107,25 @@ function loadNotices({ demo, warn }) {
 
 const isActive = (n, day) => n.showFrom <= day && (!n.showUntil || day <= n.showUntil);
 
-function linkHtml(link) {
+function linkHtml(link, home) {
     const sameSite = /^\/?#/.test(link.href) || /^\/(?!assets\/)/.test(link.href);
+    // On the home page, "/#downloads" becomes "#downloads" so it is a normal in-page jump
+    const href = home ? link.href.replace(/^\/#/, '#') : link.href;
     return sameSite
-        ? '<a href="' + esc(link.href) + '">' + esc(link.text) + '</a>'
-        : '<a href="' + esc(link.href) + '" target="_blank" rel="noopener noreferrer">' + esc(link.text) + NEW_TAB + '</a>';
+        ? '<a href="' + esc(href) + '">' + esc(link.text) + '</a>'
+        : '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(link.text) + NEW_TAB + '</a>';
 }
 
-function noticeHtml(n, day, eager) {
+/**
+ * One notice: poster + its text version + links. The one template for both pages.
+ * eager: the first poster on /notices (in the first screen). home: the home page section,
+ * where the notice titles sit under the section's <h2>, so they are <h3>s.
+ */
+function noticeHtml(n, day, { eager = false, home = false } = {}) {
     const base = '/' + IMG_DIR + '/' + n.image;
     const off = isActive(n, day) ? '' : ' notice-off';
     const alt = n.title.trim() + '. ' + n.message.trim();
+    const h = home ? 'h3' : 'h2';
     const meta = [];
     if (n.posted) meta.push('<time datetime="' + n.posted + '">Posted ' + niceDate(n.posted) + '</time>');
     if (CAMPUSES[n.campus]) meta.push('<span>' + CAMPUSES[n.campus] + '</span>');
@@ -130,10 +141,10 @@ function noticeHtml(n, day, eager) {
         '                            <p class="notice-hint" aria-hidden="true">Tap to enlarge</p>',
         '                        </div>',
         '                        <div class="notice-text">',
-        '                            <h2 id="' + n.id + '-title">' + esc(n.title) + '</h2>',
+        '                            <' + h + ' id="' + n.id + '-title">' + esc(n.title) + '</' + h + '>',
         meta.length ? '                            <p class="notice-meta">' + meta.join(' <span aria-hidden="true">&middot;</span> ') + '</p>' : '',
         '                            <p class="notice-message">' + esc(n.message) + '</p>',
-        n.link ? '                            <p class="notice-link">' + linkHtml(n.link) + '</p>' : '',
+        n.link ? '                            <p class="notice-link">' + linkHtml(n.link, home) + '</p>' : '',
         '                            <p class="notice-ask">Questions? <a data-whatsapp href="' + WHATSAPP + '" target="_blank" rel="noopener noreferrer">WhatsApp us' + NEW_TAB + '</a></p>',
         '                        </div>',
         '                    </article>',
@@ -146,7 +157,7 @@ function stripHtml(n, show) {
     return [
         '        <div class="notice-strip' + (show ? '' : ' notice-off') + '" data-notice-strip="' + n.id + '">',
         '            <div class="container">',
-        '                <a class="notice-strip-link" href="/notices"><span class="notice-strip-label">Notice:</span> ' + esc(text) + ' <span class="notice-strip-more">See notice<span aria-hidden="true">&nbsp;&rarr;</span></span></a>',
+        '                <a class="notice-strip-link" href="#notices"><span class="notice-strip-label">Notice:</span> ' + esc(text) + ' <span class="notice-strip-more">See notice<span aria-hidden="true">&nbsp;&rarr;</span></span></a>',
         '            </div>',
         '        </div>'
     ].join('\n');
@@ -187,7 +198,15 @@ function forNoticesPage(block) {
         .replace(/(<a\s[^>]*?href=")#top"/g, '$1/"')
         .replace(/(<a\s[^>]*?href=")#/g, '$1/#')
         .replace(/(src|href)="assets\//g, '$1="/assets/')
-        .replace('<a href="/notices">Notices</a>', '<a href="/notices" class="is-current" aria-current="page">Notices</a>');
+        // On /notices the Notices item is the current page (index.html points it at #notices)
+        .replace(/<a href="[^"]*" data-notices-link>Notices<\/a>/, '<a href="/notices" class="is-current" aria-current="page">Notices</a>');
+}
+
+// Adds or removes notice-off on the element that carries the given attribute
+function setOff(html, attr, off, file) {
+    const re = new RegExp('(<[a-z]+ [^>]*class=")([^"]*)("[^>]*\\b' + attr + '\\b)');
+    if (!re.test(html)) throw new Error(file + ' has no element with ' + attr);
+    return html.replace(re, (m, a, cls, b) => a + cls.replace(/\s*notice-off\b/g, '') + (off ? ' notice-off' : '') + b);
 }
 
 /**
@@ -207,14 +226,20 @@ function render({ demo = false, day = windhoekToday() } = {}) {
     const firstActive = current.find(n => isActive(n, day));
     const pinned = current.filter(n => n.pinned);
     const stripNow = pinned.find(n => isActive(n, day));
-    index = fill(index, 'notice-dates', datesHtml(pinned, 'notice-dates.js'), 'index.html');
+    index = fill(index, 'notice-dates', datesHtml(current, 'notice-dates.js'), 'index.html');
     index = fill(index, 'notice-strip', pinned.map(n => stripHtml(n, n === stripNow)).join('\n'), 'index.html');
+    // The home page "Notice Board" section: the same notices, hidden as a whole when none is current
+    index = fill(index, 'notices:home', current.map(n => noticeHtml(n, day, { home: true })).join('\n'), 'index.html');
+    index = setOff(index, 'data-notice-section', !firstActive, 'index.html');
+    // The Notices menu item: to the section while a notice shows, otherwise to /notices
+    // (notice-dates.js and script.js keep this right in the browser as the dates pass)
+    index = index.replace(/<a href="[^"]*" data-notices-link>/, '<a href="' + (firstActive ? '#notices' : '/notices') + '" data-notices-link>');
 
     for (const block of ['shared:top', 'shared:bottom', 'shared:lightbox']) {
         notices = fill(notices, block, forNoticesPage(between(index, block, 'index.html')), 'notices.html');
     }
     notices = fill(notices, 'notice-dates', datesHtml(current, '/notice-dates.js'), 'notices.html');
-    const items = current.map(n => noticeHtml(n, day, n === firstActive)).join('\n');
+    const items = current.map(n => noticeHtml(n, day, { eager: n === firstActive })).join('\n');
     notices = fill(notices, 'notices:list', items, 'notices.html');
     notices = notices.replace(/(<div class="notice-empty)[^"]*(")/, '$1' + (firstActive ? ' notice-off' : '') + '$2');
 

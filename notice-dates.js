@@ -36,10 +36,14 @@
         if (active[i].pinned) { strip = active[i]; break; }
     }
 
-    var css = '[data-notice],[data-notice-strip],[data-notice-empty]{display:none!important}';
+    var css = '[data-notice],[data-notice-strip],[data-notice-empty],[data-notice-section]{display:none!important}';
     active.forEach(function (n) { css += '[data-notice="' + n.id + '"]{display:block!important}'; });
     if (strip) css += '[data-notice-strip="' + strip.id + '"]{display:block!important}';
-    if (!active.length) css += '[data-notice-empty]{display:block!important}';
+    // Home page: the Notice Board section shows only while a notice is current
+    if (active.length) css += '[data-notice-section]{display:block!important}';
+    else css += '[data-notice-empty]{display:block!important}';
+    // For script.js: the Notices menu item goes to the section only while it shows
+    document.documentElement.setAttribute('data-notices', active.length ? 'on' : 'off');
     var style = document.createElement('style');
     style.textContent = css;
     document.head.appendChild(style);

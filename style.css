@@ -1743,8 +1743,9 @@ img, .gallery-item, .lightbox-visual {
 /* Not current on the day the page was built (only matters without JavaScript) */
 .notice-off { display: none; }
 
-/* "Notices": first in the nav, plain navy (outside the rainbow order on purpose) */
-.nav-notices { --accent: var(--color-blue); --accent-ink: var(--color-blue); --accent-pale: var(--color-bg-alt); }
+/* "Notices": first in the nav, plain navy (outside the rainbow order on purpose); the
+   home page's Notice Board section (#notices) uses the same neutral colours as /notices */
+.nav-notices, .notices-home { --accent: var(--color-blue); --accent-ink: var(--color-blue); --accent-pale: var(--color-bg-alt); }
 .nav-notices a { color: var(--color-blue); }
 
 /* Home page: slim strip under the header while a pinned notice is current */
@@ -1816,7 +1817,7 @@ img, .gallery-item, .lightbox-visual {
     font-weight: 700;
 }
 .notice-text { max-width: 60ch; }
-.notice-text h2 { font-size: clamp(1.35rem, 2.4vw, 1.85rem); margin-bottom: var(--space-1); }
+.notice-text h2, .notice-text h3 { font-size: clamp(1.35rem, 2.4vw, 1.85rem); margin-bottom: var(--space-1); }
 .notice-meta { font-size: 0.9rem; font-weight: 700; }
 .notice-message { color: var(--color-text); font-size: 1.05rem; }
 .notice-link a,
