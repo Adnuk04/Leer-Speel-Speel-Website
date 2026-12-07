@@ -51,7 +51,7 @@ How it works, in short:
   "height": 1350,
   "title": "Sports Day on 14 March",
   "message": "One to three short lines that say what the poster says.",
-  "link": { "text": "Download the registration form", "href": "/assets/documents/registration-form.pdf" },
+  "link": { "text": "Download the registration form", "href": "/assets/documents/registration-form-2027.pdf" },
   "strip": "Sports Day is on 14 March. Parents welcome!",
   "posted": "2027-03-01",
   "campus": "both",
